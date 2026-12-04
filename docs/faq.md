@@ -16,9 +16,9 @@ writes the same structure every time. It is built and maintained by [Asas Virtua
 ## Why do AI-built apps break, and how does asasvirtuais prevent it?
 
 Coding agents make the same architectural decisions again in every session, a little differently each time. The
-codebase drifts until changes break each other. asasvirtuais makes those decisions once: one CRUD interface, a
-reactive index, forms for every operation, and middleware for authorization. In the
-[case study](./case-study.md), the architecture held across 240 agent commits.
+codebase drifts until changes break each other. asasvirtuais makes those decisions once: every feature is built in the
+same five stages, every file has a fixed place, and all CRUD goes through one middleware per table. That is why heavy
+refactors hold: in the [case study](./case-study.md), the codebase went through five full refactors without breaking.
 
 ## Is it secure?
 

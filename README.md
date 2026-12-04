@@ -2,8 +2,8 @@
 
 # asasvirtuais
 
-**The React framework for apps written by coding agents.**<br>
-Architectural decisions made once, so your agent goes straight to the feature, and the architecture never breaks.
+**The feature-driven React framework for coding agents and junior developers.**<br>
+A framework of architectural decisions, not just tools. Build apps like Lego, not rocket science.
 
 [![npm](https://img.shields.io/npm/v/asasvirtuais?color=1f4fff&label=npm)](https://www.npmjs.com/package/asasvirtuais)
 [![License: AVAL 1.0](https://img.shields.io/badge/license-AVAL%201.0-1f4fff)](./LICENSE)
@@ -24,12 +24,16 @@ Most stacks leave the same questions open for every feature: where the state liv
 how lists refresh after a save, where the permission check goes. A coding agent answers them again in every session,
 a little differently each time, and the codebase drifts until it breaks.
 
-asasvirtuais answers them once. A feature becomes a form on top of a table, and code gets written several times
-faster.
+asasvirtuais answers them once. Every feature is built the same way, so:
 
-> **Proven in production.** A coding agent built [Guild RPG](https://guildrpg.vercel.app), a live multi-tenant AI
-> SaaS, on asasvirtuais: **240 commits, 19 tables, 5 refactors, 0 architecture breaks.**
-> [Read the case study →](https://asasvirtuais.com/never-broke-architecture)
+- **Features ship faster.** Feature-driven development: every feature goes through the same five stages, from the
+  schema to the workflow, and lands in the same files.
+- **Less boilerplate.** A feature is a form on top of a table. No state code, no refetching, no cache keys.
+- **Heavy refactors hold.** Every file has a fixed place, so changing the data model means changing predictable files.
+- **Security you can read.** Every create, read, update and delete of every table goes through one CRUD interface into
+  that table's middleware: one plain file, no dependency injection, no decorators. Easy to write right, easy to review.
+- **Junior and AI ready.** The architecture is decided once, so a junior developer or a coding agent builds it the same
+  way every time.
 
 ## What it looks like
 
@@ -71,15 +75,18 @@ With asasvirtuais:
 
 The permission check lives once, in the `todos` middleware. When the update resolves, every view of that todo updates.
 
-## Why it's faster
+## How it works
 
 - **No manual state.** Operations return rows into a reactive index, and every list and detail view of that table
   follows. No `useState` copies, no `revalidatePath`, no refetching.
 - **Forms do the work.** `Form` pairs fields with an async action, and nests into multi-step flows. `CreateForm`,
   `UpdateForm` and `FilterForm` do the same against your tables.
-- **One secured door per domain.** CRUD goes through one interface, and each table's authorization lives in its own
+- **One secured door per table.** CRUD goes through one interface, and each table's authorization lives in its own
   middleware instead of being repeated in every action. Unknown tables are refused by default.
-- **One obvious way.** With fewer choices to make, an agent writes the same structure every time and you review less.
+- **CRUD stays CRUD.** Side effects live in their own server actions, never mixed into a save.
+
+Used in production: a coding agent built [Guild RPG](https://guildrpg.vercel.app), a multi-tenant AI SaaS, on
+asasvirtuais, through five full-codebase refactors. [Case study](https://asasvirtuais.com/never-broke-architecture).
 
 ## Quick start
 

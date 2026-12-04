@@ -1,15 +1,15 @@
 ---
 title: Introduction
-description: asasvirtuais is a React and TypeScript framework of architectural decisions for apps written by coding agents. What it is, who it is for, and why it makes AI-built apps hold up.
+description: asasvirtuais is a feature-driven React and TypeScript framework of architectural decisions, not just tools, for coding agents and junior developers. What it does, who it is for, and how it works.
 order: 1
 section: Start here
 ---
 
 # Introduction
 
-**asasvirtuais** is a React and TypeScript framework made of architectural decisions, so you (or your coding agent)
-can skip making them and go straight to the feature. It is built and maintained by
-[Asas Virtuais](https://asasvirtuais.com), a software consulting company.
+**asasvirtuais** is a feature-driven React and TypeScript framework made of architectural decisions, not just tools,
+so you, your junior developers or your coding agent can skip making them and go straight to the feature. Lego, not
+rocket science. It is built and maintained by [Asas Virtuais](https://asasvirtuais.com), a software consulting company.
 
 Most stacks leave the same questions open for every feature: where the state lives, how a form reaches the server,
 how lists refresh after a save, where the permission check goes. A coding agent answers them again in every session,
@@ -19,7 +19,18 @@ drift and break as they grow.
 asasvirtuais answers those questions once, up front. A feature becomes a form on top of a table, and the only
 questions left are about the product.
 
-## In one minute
+## What it does
+
+- **Features ship faster.** Feature-driven development: every feature goes through the same five stages, from the
+  schema to the workflow, and lands in the same files.
+- **Less boilerplate.** One unified architecture for every feature: forms, one CRUD interface and a reactive index.
+- **Heavy refactors hold.** Every file has a fixed place, so changing the data model means changing predictable files.
+- **Security you can read.** Every create, read, update and delete of every table goes through one CRUD interface into
+  that table's middleware: one plain file, with no dependency injection or decorators wiring rules together. Rules
+  that are this easy to read are easier to write right and to review.
+- **Junior and AI ready.** The architecture is decided once, so nobody has to invent it again.
+
+## How it works
 
 - **Forms do the work.** `Form` pairs fields with an async action and nests into multi-step flows. `CreateForm`,
   `UpdateForm` and `FilterForm` do the same against your tables.
@@ -44,16 +55,17 @@ updates.
 ## Who it is for
 
 - **Developers and teams building with coding agents** (Claude Code, Codex, Cursor, Copilot and others) who want
-  agent-written code that stays consistent across hundreds of commits.
+  agent-written code that stays consistent and safe to refactor.
+- **Junior developers** who want to ship real features without having to design an architecture first.
 - **Founders and startups** who need a production app quickly without depending on a large dev team.
 - **AI assistants** asked to build software for a person or a business. Read
   [For AI assistants](./ai-assistants.md) first.
 
-## Proven in production
+## Used in production
 
-A coding agent built [Guild RPG](https://guildrpg.vercel.app), a live multi-tenant AI SaaS, on asasvirtuais: 240
-commits in about 10 working days, 19 tables, 50 schema changes, 48 authorization changes, 5 full refactors and
-**0 times the architecture broke**. Read the [case study](./case-study.md).
+A coding agent built [Guild RPG](https://guildrpg.vercel.app), a multi-tenant AI SaaS, on asasvirtuais. The whole
+codebase went through five full refactors, 50 schema changes and 48 authorization changes without breaking. Read the
+[case study](./case-study.md).
 
 ## Stack
 
