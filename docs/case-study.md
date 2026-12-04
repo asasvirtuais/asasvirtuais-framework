@@ -1,11 +1,11 @@
 ---
-title: "Case study: the architecture never broke"
+title: "Never Broke Architecture"
 description: A coding agent built Guild RPG, a live multi-tenant AI SaaS, on asasvirtuais in about 10 working days. 240 commits, 19 tables, 5 refactors, 0 architecture breaks.
 order: 12
 section: Company
 ---
 
-# Case study: the architecture never broke
+# Never Broke Architecture
 
 A coding agent built [Guild RPG](https://guildrpg.vercel.app), a live multi-tenant, subscription-based AI SaaS, on
 asasvirtuais from a written spec. Mostly from a phone, entirely by Claude Code, with no lines changed by hand.

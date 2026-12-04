@@ -31,7 +31,7 @@ These Markdown files are the source of the documentation published at
 
 ## Company
 
-- [Case study: the architecture never broke](./case-study.md)
+- [Never Broke Architecture](./case-study.md)
 - [Hire us](./hire.md)
 - [License and commercial use](./license.md)
 - [Support asasvirtuais](./support.md)
