@@ -1,6 +1,6 @@
 ---
 title: Table middleware and security
-description: Authorization lives once per table, in its middleware. One secured door per domain, deny by default, and the security model of asasvirtuais apps.
+description: Authorization lives once per table, in its middleware. One secured door per domain, and the security model of asasvirtuais apps.
 order: 6
 section: Core concepts
 ---
@@ -56,7 +56,7 @@ export const remove = action(async (props: RemoveProps) => middleware(props.tabl
 
 - **One secured door per domain.** Every read and write of a table goes through its middleware. There is no second
   path to the data from the client.
-- **Deny by default.** A table not listed in `middleware()` throws `Unknown table`. Nothing is exposed by accident.
+- **Your rules, your code.** The framework adds no rules of its own: what a middleware allows is what you write in it.
 - **Writable schemas, enforced at runtime.** A middleware made with `asasvirtuaisInterface(schema, …)` parses `data`
   with the table's `writable` schema before `create` and `update` run. Fields outside it are dropped, and data that
   breaks it is refused with `Invalid data`. On `update` only the fields sent are checked and kept, so defaults never

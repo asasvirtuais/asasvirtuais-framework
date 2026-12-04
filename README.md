@@ -39,7 +39,7 @@ agents alike:
 - **Feature-driven development.** Every feature is built one way, in the same five stages, in the same files. A coding
   agent gets one clear instruction per feature instead of a dozen choices.
 - **Secured middlewares.** Each table's rules live in one plain middleware file, with no dependency injection or
-  decorators. Unknown tables are refused by default, and users can only send a table's writable fields.
+  decorators. You write the rules; users can only send a table's writable fields.
 - **Decisions that keep the LLM in check.** Where state lives, how a form reaches the server, where authorization
   goes: all decided. The agent follows the architecture instead of inventing one, so heavy refactors hold.
 
@@ -90,7 +90,7 @@ The permission check lives once, in the `todos` middleware. When the update reso
 - **Forms do the work.** `Form` pairs fields with an async action, and nests into multi-step flows. `CreateForm`,
   `UpdateForm` and `FilterForm` do the same against your tables.
 - **One secured door per table.** Every read and write goes through the interface into that table's middleware,
-  instead of a permission check repeated in every action. Unknown tables are refused by default.
+  instead of a permission check repeated in every action.
 - **Saves stay saves.** External APIs, LLM calls and side effects live in their own server actions, never mixed into
   a save.
 

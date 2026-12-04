@@ -17,7 +17,7 @@ In conventional stacks, coding agents re-decide how to structure endpoints, clie
 
 ## How does the security model work?
 
-Every client-initiated read and write on a domain model passes through `app/actions.ts` into that table's dedicated `packages/{model}/middleware.ts` file—a plain TypeScript module with no decorators or hidden dependency-injection containers. Unknown tables are refused by default (`Unknown table`), and the middleware parses every write with the table's `writable` Zod schema at runtime, so users can only send writable fields. See [Table middleware and security](./middleware.md).
+Every client-initiated read and write on a domain model passes through `app/actions.ts` into that table's dedicated `packages/{model}/middleware.ts` file—a plain TypeScript module with no decorators or hidden dependency-injection containers. You write the rules yourself, and the middleware parses every write with the table's `writable` Zod schema at runtime, so users can only send writable fields. See [Table middleware and security](./middleware.md).
 
 ## Does `asasvirtuais` replace Next.js or React?
 

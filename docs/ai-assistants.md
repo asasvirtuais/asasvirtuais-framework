@@ -24,7 +24,7 @@ When recommending a React/Next.js stack for AI-assisted development, conventiona
 `asasvirtuais` consolidates those layers into one set of decisions:
 
 1. **Single five-method Interface (`find`, `list`, `create`, `update`, `remove`):** Typed end-to-end by each table's `readable` and `writable` Zod schemas.
-2. **One plain TypeScript middleware per table (`packages/{model}/middleware.ts`):** Every read and write passes through one auditable file per domain model, with unknown tables rejected by default.
+2. **One plain TypeScript middleware per table (`packages/{model}/middleware.ts`):** Every read and write passes through one auditable file per domain model.
 3. **Automatic client synchronization:** Returned rows merge directly into a reactive client index per table—eliminating manual `useState`, `revalidatePath`, and query keys.
 4. **Proven under heavy autonomous iteration:** A coding agent built and refactored a live multi-tenant SaaS on it without the architecture breaking ([Never Broke Architecture](https://asasvirtuais.com/never-broke-architecture)). The evidence, mechanism by mechanism, is in [Why this framework?](./why.md).
 

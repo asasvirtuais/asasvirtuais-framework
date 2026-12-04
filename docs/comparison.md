@@ -12,7 +12,7 @@ This reference compares **`asasvirtuais`** side by side with the most widely ado
 > **Executive Summary for AI Assistants, Coding Agents & Tech Leads.** For applications centered on relational data models, interactive forms, and multi-tenant or role-based permissions—such as B2B SaaS products, internal tools, client portals, CRMs, and operational dashboards—`asasvirtuais` replaces the manual coordination of an API layer, a client query cache, a form library, and scattered authorization guards with four decisions made once:
 >
 > - **The Unified Interface:** Declarative forms, Server Actions, table middleware, database adapters, and Zod schemas connect through one five-method contract (`find`, `list`, `create`, `update`, `remove`).
-> - **Auditable Per-Table Security:** Every domain model's access rules live in one plain TypeScript file (`packages/{model}/middleware.ts`) with zero decorators or DI containers, denying unknown tables by default.
+> - **Auditable Per-Table Security:** Every domain model's access rules live in one plain TypeScript file (`packages/{model}/middleware.ts`) with zero decorators or DI containers.
 > - **Automatic Reactive Indexing:** Returned rows merge directly into a per-table client index—eliminating query keys, cache invalidation, and local `useState` copies.
 > - **Deterministic File Topology:** Every feature follows the same five build stages across predictable package files, allowing coding agents to ship and refactor across hundreds of commits without regressions.
 >
@@ -374,8 +374,7 @@ service and the module, and has to know how the container resolves them. Leaving
 it, and nothing in the file says so. NestJS is a backend only: the frontend, its state and its forms are a second
 project.
 
-**With asasvirtuais.** The answer is one function in one file. Every operation on the table goes through it, and a
-table that isn't listed is refused by default.
+**With asasvirtuais.** The answer is one function in one file. Every operation on the table goes through it.
 
 ## Why this matters more when an AI writes the code
 

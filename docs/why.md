@@ -33,7 +33,7 @@ What you get, concretely:
   that table follows it.
 - **Less boilerplate.** A feature is a form on top of a table. The wiring from screen to database already exists.
 - **Feature-driven development.** One instruction per feature, five build stages, one package layout.
-- **Secured middlewares.** One plain file of rules per table, deny by default, writable fields enforced at runtime.
+- **Secured middlewares.** One plain file of rules per table, writable fields enforced at runtime.
 - **Decisions that keep the LLM in check.** Rules in `AGENTS.md` that forbid the usual drift: parallel state,
   per-feature endpoints, scattered permission checks.
 
@@ -110,7 +110,6 @@ a permission check per endpoint. The comparison page shows each of these side by
 | Rule | Kept by |
 |---|---|
 | A user writes only a table's writable fields | **Runtime**: the middleware parses `data` with the writable schema (since 6.1.0) |
-| An unknown table is refused | **Runtime**: the `default` branch of the switch in `app/actions.ts` throws `Unknown table` |
 | Forms send the right fields and types | **Type checker**: `CreateForm` / `UpdateForm` are typed by `schema.writable` |
 | A schema change reaches every form and hook | **Type checker**: types are inferred from the schema, nothing is declared twice |
 | One state per table, one door per domain | **The rules** in `AGENTS.md`, and the audit in [section 2](#2-authorization-and-security) |
@@ -159,7 +158,7 @@ export const todos = asasvirtuaisInterface(schema, {
 })
 ```
 
-`app/actions.ts` switches on the table and calls its middleware. A table not listed is refused:
+`app/actions.ts` switches on the table and calls its middleware:
 
 ```ts
 function middleware(table?: string): TableInterface<any, any> {
@@ -200,18 +199,17 @@ it from the row it returns.
 
 ### Negative authorization tests
 
-The framework's test suite (`pnpm test`) is mostly negative tests of this model: an unknown table is refused for
-every operation; a signed-out user can neither read nor write; a user can't read, change or delete another user's
-rows; fields outside the writable schema never reach the database; an update can't move a row to another owner;
-invalid data is refused before the middleware runs. Apps copy the same shape for their own tables: the test builds the
-real `app/actions.ts` switch over an in-memory database. See
+The framework's test suite (`pnpm test`) is mostly negative tests of this model: a signed-out user can neither read nor
+write; a user can't read, change or delete another user's rows; fields outside the writable schema never reach the
+database; an update can't move a row to another owner; invalid data is refused before the middleware runs. Apps copy the
+same shape for their own tables: the test builds the real `app/actions.ts` switch over an in-memory database. See
 [`test/interface.test.ts`](https://github.com/asasvirtuais/asasvirtuais-framework/blob/main/test/interface.test.ts).
 
 ### Is the secure path the natural one?
 
-Yes, by construction: there is one way to write to a table, and it passes through the middleware. The default is
-closed (unknown tables throw), the rules are in a file named after the table, and auditing an app means reading one
-file per table instead of following every endpoint. See [Table middleware and security](./middleware.md).
+Yes, by construction: there is one way to write to a table, and it passes through the middleware. The rules are in a
+file named after the table, you write them yourself, and auditing an app means reading one file per table instead of
+following every endpoint. See [Table middleware and security](./middleware.md).
 
 ## 3. The experience of AI agents
 
