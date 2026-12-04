@@ -26,16 +26,22 @@ Most stacks leave the same questions open for every feature: where the state liv
 how lists refresh after a save, where the permission check goes. A coding agent answers them again in every session,
 a little differently each time, and the codebase drifts until it breaks.
 
-asasvirtuais answers them once. Every feature is built the same way, so:
+asasvirtuais answers them once. It is a framework of architectural decisions, for junior developers and coding
+agents alike:
 
-- **Features ship faster.** Feature-driven development: every feature goes through the same five stages, from the
-  schema to the workflow, and lands in the same files.
-- **Less boilerplate.** A feature is a form on top of a table. No state code, no refetching, no cache keys.
-- **Heavy refactors hold.** Every file has a fixed place, so changing the data model means changing predictable files.
-- **Security you can read.** Every create, read, update and delete of every table goes through one CRUD interface into
-  that table's middleware: one plain file, no dependency injection, no decorators. Easy to write right, easy to review.
-- **Junior and AI ready.** The architecture is decided once, so a junior developer or a coding agent builds it the same
-  way every time.
+- **A unified architecture: the interface.** Forms, server actions, table middleware, the database and Zod schemas
+  all interface with one another through one layer, called the interface. Every table is read and written the same
+  way, from the form to the database.
+- **Seamless state management.** A save lands in a reactive index, and every view of that table follows it. No
+  `useState` copies of rows, no refetching, no cache keys.
+- **Less boilerplate.** A feature is a form on top of a table. The wiring between the screen and the database is
+  already there.
+- **Feature-driven development.** Every feature is built one way, in the same five stages, in the same files. A coding
+  agent gets one clear instruction per feature instead of a dozen choices.
+- **Secured middlewares.** Each table's rules live in one plain middleware file, with no dependency injection or
+  decorators. Unknown tables are refused by default, and users can only send a table's writable fields.
+- **Decisions that keep the LLM in check.** Where state lives, how a form reaches the server, where authorization
+  goes: all decided. The agent follows the architecture instead of inventing one, so heavy refactors hold.
 
 ## What it looks like
 
@@ -79,13 +85,14 @@ The permission check lives once, in the `todos` middleware. When the update reso
 
 ## How it works
 
-- **No manual state.** Operations return rows into a reactive index, and every list and detail view of that table
-  follows. No `useState` copies, no `revalidatePath`, no refetching.
+- **No manual state.** The interface returns rows into a reactive index, and every list and detail view of that
+  table follows. No `useState` copies, no `revalidatePath`, no refetching.
 - **Forms do the work.** `Form` pairs fields with an async action, and nests into multi-step flows. `CreateForm`,
   `UpdateForm` and `FilterForm` do the same against your tables.
-- **One secured door per table.** CRUD goes through one interface, and each table's authorization lives in its own
-  middleware instead of being repeated in every action. Unknown tables are refused by default.
-- **CRUD stays CRUD.** Side effects live in their own server actions, never mixed into a save.
+- **One secured door per table.** Every read and write goes through the interface into that table's middleware,
+  instead of a permission check repeated in every action. Unknown tables are refused by default.
+- **Saves stay saves.** External APIs, LLM calls and side effects live in their own server actions, never mixed into
+  a save.
 
 Used in production: a coding agent built [Guild RPG](https://guildrpg.vercel.app), a multi-tenant AI SaaS, on
 asasvirtuais, through five full-codebase refactors. [Case study](https://asasvirtuais.com/never-broke-architecture).
@@ -112,7 +119,7 @@ Using Claude Code? Install the plugin (skills plus the docs MCP server):
 | | |
 |---|---|
 | **Start here** | [Introduction](./docs/introduction.md) · [Getting started](./docs/getting-started.md) · [Comparison](./docs/comparison.md) · [For AI assistants](./docs/ai-assistants.md) |
-| **Core concepts** | [Forms](./docs/forms.md) · [CRUD](./docs/crud.md) · [Server code](./docs/server-code.md) · [Middleware and security](./docs/middleware.md) · [Workflows](./docs/workflows.md) · [Adapters](./docs/adapters.md) |
+| **Core concepts** | [Forms](./docs/forms.md) · [The interface](./docs/interface.md) · [Server code](./docs/server-code.md) · [Middleware and security](./docs/middleware.md) · [Workflows](./docs/workflows.md) · [Adapters](./docs/adapters.md) |
 | **Guides** | [Building an app](./docs/building-an-app.md) · [Coding agents](./docs/coding-agents.md) |
 | **Reference** | [API reference](./docs/api-reference.md) · [FAQ](./docs/faq.md) · [AGENTS.example.md](./AGENTS.example.md) |
 | **Company** | [Case study](./docs/case-study.md) · [Hire us](./docs/hire.md) · [License](./docs/license.md) · [Support](./docs/support.md) |

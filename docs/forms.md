@@ -89,4 +89,4 @@ and update the reactive index when they resolve:
   one-column, one-click update is just `form.callback({ done: true })`.
 - `FilterForm`: lists rows from the client, for searches and pagination. It keeps its `result` local.
 
-See [CRUD](./crud.md).
+See [The interface](./interface.md).

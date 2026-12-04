@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Install asasvirtuais, set up the CRUD file and providers, and build your first table with forms in a Next.js app.
+description: Install asasvirtuais, set up the interface file and providers, and build your first table with forms in a Next.js app.
 order: 2
 section: Start here
 ---
@@ -23,7 +23,7 @@ asasvirtuais ships with a guide for coding agents. Start your project's `AGENTS.
 cp node_modules/asasvirtuais/AGENTS.example.md AGENTS.md
 ```
 
-It explains the principles, the project structure, the build stages, the CRUD file, server actions, middleware,
+It explains the principles, the project structure, the build stages, the interface file, server actions, middleware,
 error handling and the coding rules. See [Coding agents](./coding-agents.md) for skills, the docs MCP server and the
 Claude Code plugin.
 
@@ -32,7 +32,7 @@ Claude Code plugin.
 ```
 app/
 ├── schema.ts             # all table schemas
-├── actions.ts            # 'use server': the CRUD interface
+├── actions.ts            # 'use server': the interface
 ├── db.ts                 # the raw database interface (Prisma, Postgres, Firestore...)
 ├── providers.tsx         # InterfaceProvider
 └── [route]/
@@ -69,9 +69,9 @@ import { schema as todos } from '@/packages/todos/schema'
 export const schema = { todos }
 ```
 
-## 2. Expose the CRUD
+## 2. Expose the interface
 
-Five server actions make up the whole backend. They pass straight to your database until the
+Five server actions make up the interface, the whole backend. They pass straight to your database until the
 [table middleware](./middleware.md) is written.
 
 ```ts
@@ -168,5 +168,5 @@ See [License and commercial use](./license.md).
 ## Next
 
 - [Forms](./forms.md)
-- [CRUD](./crud.md)
+- [The interface](./interface.md)
 - [Building an app](./building-an-app.md)

@@ -58,7 +58,7 @@ export const remove = action(async (props: RemoveProps) => middleware(props.tabl
   path to the data from the client.
 - **Deny by default.** A table not listed in `middleware()` throws `Unknown table`. Nothing is exposed by accident.
 - **Writable schemas.** A user can only send the fields in the table's `writable` schema.
-- **Server actions carry their own checks.** What isn't CRUD has its authorization inside the action.
+- **Server actions carry their own checks.** What doesn't go through the interface has its authorization inside the action.
 - **Fail fast.** Throw `new Error('Unauthorized')` or `new Error('Forbidden')`, and call `notFound()` for missing
   records.
 

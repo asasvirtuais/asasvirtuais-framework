@@ -1,23 +1,23 @@
 ---
 title: Server code
-description: What is CRUD goes through the CRUD interface. What is not CRUD is a server action. Where external APIs, LLM calls and multi-table operations live.
+description: Reads and writes of one table go through the interface. Everything else is a server action. Where external APIs, LLM calls and multi-table operations live.
 order: 5
 section: Core concepts
 ---
 
 # Server code
 
-What is CRUD goes through the CRUD interface. What is not CRUD is a server action.
+Reading or writing one table goes through the interface. Everything else is a server action.
 
 | Kind | What it does | Where it lives | Its authorization |
 |---|---|---|---|
-| CRUD operation | `find`, `list`, `create`, `update` or `remove` on **one** table | `app/actions.ts` → the table's middleware → `app/db.ts` | the table's `middleware.ts` |
-| Server action | everything that isn't CRUD: an external API call, an LLM call, any computation | `actions.tsx` of the component that calls it | inside the action |
+| Interface operation | `find`, `list`, `create`, `update` or `remove` on **one** table | `app/actions.ts` → the table's middleware → `app/db.ts` | the table's `middleware.ts` |
+| Server action | everything else: an external API call, an LLM call, any computation | `actions.tsx` of the component that calls it | inside the action |
 | Complex operation | a mutation of two or more tables in one operation | a server action of its own | inside the action |
 
-## A CRUD operation is one table
+## An interface operation is one table
 
-A CRUD operation reads or writes the table it was called for, and nothing else. The table's middleware decides
+An interface operation reads or writes the table it was called for, and nothing else. The table's middleware decides
 whether the caller may run it, and that is all it does: it doesn't write to other tables, call external APIs, or run
 business logic. A `create` answers with the row it created. That answer is what the client acts on next.
 
@@ -26,15 +26,15 @@ business logic. A `create` answers with the row it created. That answer is what 
 Server actions are for executing external APIs and calls, LLM calls, and any other computational operation. Each one
 does one thing and lives in the `actions.tsx` of the component that calls it, wrapped with `action(...)`.
 
-Server actions call `app/db.ts` without going through the middleware, because the middleware is for CRUD operations.
+Server actions call `app/db.ts` without going through the middleware, because the middleware is for interface operations.
 So each one receives its own authorization logic. When that repeats, the repeated function goes into `lib/`.
 
-When an action's result should be saved, the action returns it, and a form saves it through the CRUD.
+When an action's result should be saved, the action returns it, and a form saves it through the interface.
 
 ## Complex operations
 
 When there is a clearly defined need to mutate two tables in one operation, write a server action specific for it.
-Never put that logic into the CRUD middleware, which is defined for the operations of one table.
+Never put that logic into the table middleware, which is defined for the operations of one table.
 
 These are **not** complex operations:
 

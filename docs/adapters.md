@@ -47,4 +47,4 @@ export const db = asasvirtuaisInterface(schema, {
 ```
 
 Each method returns the row (or rows) it touched. That is what lands in the reactive index. `list` receives the
-FeathersJS-style [query](./crud.md#queries).
+FeathersJS-style [query](./interface.md#queries).

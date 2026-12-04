@@ -21,23 +21,28 @@ questions left are about the product.
 
 ## What it does
 
-- **Features ship faster.** Feature-driven development: every feature goes through the same five stages, from the
-  schema to the workflow, and lands in the same files.
-- **Less boilerplate.** One unified architecture for every feature: forms, one CRUD interface and a reactive index.
-- **Heavy refactors hold.** Every file has a fixed place, so changing the data model means changing predictable files.
-- **Security you can read.** Every create, read, update and delete of every table goes through one CRUD interface into
-  that table's middleware: one plain file, with no dependency injection or decorators wiring rules together. Rules
-  that are this easy to read are easier to write right and to review.
-- **Junior and AI ready.** The architecture is decided once, so nobody has to invent it again.
+- **A unified architecture: the interface.** Forms, server actions, table middleware, the database and Zod schemas
+  all interface with one another through one layer, called the interface. Every table is read and written the same
+  way, from the form to the database.
+- **Seamless state management.** A save lands in a reactive index, and every view of that table follows it. No
+  `useState` copies of rows, no refetching, no cache keys.
+- **Less boilerplate.** A feature is a form on top of a table. The wiring between the screen and the database is
+  already there.
+- **Feature-driven development.** Every feature is built one way, in the same five stages, in the same files. A coding
+  agent gets one clear instruction per feature instead of a dozen choices.
+- **Secured middlewares.** Each table's rules live in one plain middleware file, with no dependency injection or
+  decorators. Unknown tables are refused by default, and users can only send a table's writable fields.
+- **Decisions that keep the LLM in check.** Where state lives, how a form reaches the server, where authorization
+  goes: all decided. The agent follows the architecture instead of inventing one, so heavy refactors hold.
 
 ## How it works
 
 - **Forms do the work.** `Form` pairs fields with an async action and nests into multi-step flows. `CreateForm`,
   `UpdateForm` and `FilterForm` do the same against your tables.
-- **No manual state.** Every CRUD operation returns rows into a reactive index, and every list and detail view of
-  that table follows it. No `useState` copies of rows, no `revalidatePath`, no refetching.
-- **One secured door per domain.** All reads and writes go through one CRUD interface, and each table's
-  authorization lives once, in its own middleware.
+- **No manual state.** Every operation of the interface returns rows into a reactive index, and every list and
+  detail view of that table follows it. No `useState` copies of rows, no `revalidatePath`, no refetching.
+- **One secured door per domain.** All reads and writes go through the interface, and each table's authorization
+  lives once, in its own middleware.
 - **One obvious way.** Fewer choices means a coding agent writes the same structure every time, and you review less.
 
 ```tsx
@@ -87,4 +92,4 @@ asasvirtuais and delivers in 1 to 5 business days. Send a project brief, and get
 
 - [Getting started](./getting-started.md)
 - [Forms](./forms.md)
-- [CRUD](./crud.md)
+- [The interface](./interface.md)

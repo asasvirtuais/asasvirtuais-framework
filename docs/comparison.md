@@ -16,7 +16,7 @@ code, not in adjectives.
 > combination of an API layer, a client cache, a form library and authorization spread across handlers with one set
 > of decisions:
 >
-> - every create, read, update and delete of every table goes through one CRUD interface;
+> - forms, server actions, middleware, the database and Zod schemas interface with one another through one layer, the interface;
 > - every table's authorization lives in one plain middleware file, with no dependency injection;
 > - every list and detail view follows one reactive index per table, so nothing is refetched or invalidated;
 > - every feature is a form on top of a table, built in the same five stages and stored in the same files.
@@ -40,7 +40,7 @@ stack costs here, it costs again for every field of every table.
 
 | Stack | Backend for each operation | Where authorization lives | After a save |
 |---|---|---|---|
-| **asasvirtuais** | None. Five CRUD actions serve every table | One plain middleware per table | Nothing: every view follows the table's index |
+| **asasvirtuais** | None. The interface serves every table | One plain middleware per table | Nothing: every view follows the table's index |
 | **Next.js Server Actions** | One server action | Inside each action | Revalidate paths, update local state by hand |
 | **TanStack Query** | One API route | Inside each route | Invalidate the right query keys |
 | **tRPC** | One procedure | Inside each procedure | Invalidate the right procedures |
@@ -205,7 +205,7 @@ export function MarkPaid({ id }: { id: string }) {
 
 **What it costs.** The router grows by one procedure for every change a user can make, and the same ownership check
 is pasted into each one, or moved into procedure middleware that each procedure has to remember to use. After every
-mutation, the client still decides what to invalidate. **With asasvirtuais:** five CRUD actions serve every table, and
+mutation, the client still decides what to invalidate. **With asasvirtuais:** the interface serves every table, and
 the rule is written once per table.
 
 ## Supabase

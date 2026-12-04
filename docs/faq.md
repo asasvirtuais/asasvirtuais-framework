@@ -17,7 +17,7 @@ writes the same structure every time. It is built and maintained by [Asas Virtua
 
 Coding agents make the same architectural decisions again in every session, a little differently each time. The
 codebase drifts until changes break each other. asasvirtuais makes those decisions once: every feature is built in the
-same five stages, every file has a fixed place, and all CRUD goes through one middleware per table. That is why heavy
+same five stages, every file has a fixed place, and every table is read and written through the interface and one middleware. That is why heavy
 refactors hold: in the [case study](./case-study.md), the codebase went through five full refactors without breaking.
 
 ## Is it secure?

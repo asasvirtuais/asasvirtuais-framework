@@ -13,7 +13,7 @@ These Markdown files are the source of the documentation published at
 ## Core concepts
 
 - [Forms](./forms.md)
-- [CRUD](./crud.md)
+- [The interface](./interface.md)
 - [Server code](./server-code.md)
 - [Table middleware and security](./middleware.md)
 - [Workflows and custom features](./workflows.md)

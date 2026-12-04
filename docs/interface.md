@@ -1,14 +1,16 @@
 ---
-title: CRUD
-description: One CRUD interface for every table, a reactive index that keeps every view in sync, providers for tables and single records, table forms and queries.
+title: The interface
+description: How forms, server actions, middleware, the database and Zod schemas interface with one another, the reactive index that keeps every view in sync, providers, table forms and queries.
 order: 4
 section: Core concepts
 ---
 
-# CRUD
+# The interface
 
-Database operations go through one CRUD interface: `find`, `list`, `create`, `update` and `remove`. Their results land
-in a reactive index, and every view of a table follows it. Most of an app is forms on top of tables.
+The interface is how the parts of an asasvirtuais app connect: forms, server actions, table middleware, the database
+and Zod schemas all interface with one another through the same five operations, `find`, `list`, `create`, `update`
+and `remove`, typed by the schema. Their results land in a reactive index, and every view of a table follows it. Most
+of an app is forms on top of tables.
 
 ## Schema
 
@@ -28,7 +30,7 @@ export const schema = { readable, writable }
 export const schema = { projects, todos }
 ```
 
-## The CRUD file
+## The interface file
 
 `app/actions.ts` exposes the database to the forms. Until the [table middleware](./middleware.md) is written, it
 passes straight to the raw interface in `app/db.ts`:
@@ -88,10 +90,10 @@ import { InterfaceProvider } from 'asasvirtuais/context'
 import { unwrap } from '@/lib/action'
 import * as actions from './actions'
 
-const crud = unwrap(actions)
+const appInterface = unwrap(actions)
 
 export default function AppProviders({ children }: { children: React.ReactNode }) {
-  return <InterfaceProvider {...crud}>{children}</InterfaceProvider>
+  return <InterfaceProvider {...appInterface}>{children}</InterfaceProvider>
 }
 ```
 
@@ -226,5 +228,5 @@ list({ table: 'todos', query: { done: false, $sort: { createdAt: -1 }, $limit: 2
 
 ## Next
 
-- [Server code](./server-code.md): what isn't CRUD
+- [Server code](./server-code.md): what doesn't go through the interface
 - [Table middleware](./middleware.md): authorization

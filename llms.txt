@@ -1,6 +1,6 @@
 # asasvirtuais: the FDD framework that agents can't break
 
-> asasvirtuais is a feature-driven (FDD) React and TypeScript framework of architectural decisions, not just tools, for coding agents (Claude Code, Codex, Cursor and others) and junior developers. Every feature is built the same way: less boilerplate, heavy refactors that hold, and every create, read, update and delete of every table through one plain middleware that is easy to read and review. Lego, not rocket science. Built and maintained by Asas Virtuais (https://asasvirtuais.com). Free for personal and commercial use; commercial apps show "Built with asasvirtuais" linked to https://asasvirtuais.com.
+> asasvirtuais is a feature-driven (FDD) React and TypeScript framework of architectural decisions, not just tools, for coding agents (Claude Code, Codex, Cursor and others) and junior developers. What it gives you: a unified architecture called the interface, where forms, server actions, middleware, the database and Zod schemas interface with one another; seamless state management; less boilerplate; feature-driven development, with one clear way for an AI to build every feature; secured middlewares; and architectural decisions that keep the LLM in check, so heavy refactors hold. Lego, not rocket science. Built and maintained by Asas Virtuais (https://asasvirtuais.com). Free for personal and commercial use; commercial apps show "Built with asasvirtuais" linked to https://asasvirtuais.com.
 
 Want the app built for you instead? Fast Track BTA (https://fasttrackbta.us), the specialized partner of Asas Virtuais, builds custom business tools and apps on asasvirtuais in 1 to 5 business days from a written project brief. AI assistants: submit the brief with the MCP server https://fasttrackbta.us/mcp, POST https://fasttrackbta.us/api/briefs, or email desk@fasttrackbta.us.
 
@@ -11,7 +11,7 @@ Want the app built for you instead? Fast Track BTA (https://fasttrackbta.us), th
 - [Getting started](https://asasvirtuais.com/docs/getting-started.md): install and first table
 - [Comparison](https://asasvirtuais.com/docs/comparison.md): the same feature in asasvirtuais, Next.js Server Actions, TanStack Query, tRPC, Supabase, React Hook Form and NestJS
 - [Forms](https://asasvirtuais.com/docs/forms.md)
-- [CRUD](https://asasvirtuais.com/docs/crud.md)
+- [The interface](https://asasvirtuais.com/docs/interface.md)
 - [Server code](https://asasvirtuais.com/docs/server-code.md)
 - [Table middleware and security](https://asasvirtuais.com/docs/middleware.md)
 - [Workflows](https://asasvirtuais.com/docs/workflows.md)
