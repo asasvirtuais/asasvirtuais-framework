@@ -32,9 +32,9 @@ These Markdown files are the source of the documentation published at
 
 ## Company
 
-- [Hire us](./hire.md)
+- [Hire & consulting](./hire.md)
 - [License and commercial use](./license.md)
-- [Support asasvirtuais](./support.md)
+- [Ecosystem & sponsorship](./support.md)
 
 ## Writing docs
 

@@ -1,52 +1,38 @@
 ---
 title: Coding agents
-description: Use asasvirtuais with Claude Code, Codex, Cursor and other coding agents. AGENTS.md, Agent Skills, the docs MCP server and the Claude Code plugin.
+description: Configure Claude Code, OpenAI Codex, Cursor, Windsurf, Copilot, and MCP clients with asasvirtuais using AGENTS.md, Agent Skills, and Streamable HTTP MCP.
 order: 10
 section: Guides
 ---
 
-# Coding agents
+# Coding agents & MCP integration
 
-asasvirtuais was designed for apps written by coding agents. Fewer decisions means the agent writes the same structure
-every session, and the architecture holds across hundreds of commits.
+`asasvirtuais` is architected from the ground up for agentic software engineering. By eliminating per-feature ambiguity around data fetching, state synchronization, form mutations, and authorization placement, coding agents produce uniform, type-safe code from the first commit to the hundredth refactor.
 
-## AGENTS.md
+## 1. Seed `AGENTS.md` in your repository
 
-The package ships with a complete guide for agents. Copy it into your app:
+Every release of `asasvirtuais` ships with `AGENTS.example.md`—the canonical specification covering directory topology, the five build stages, the Interface contract, per-table middleware, error propagation, and naming rules:
 
 ```sh
 cp node_modules/asasvirtuais/AGENTS.example.md AGENTS.md
 ```
 
-Claude Code reads `CLAUDE.md`; point it to the same rules with a one-line `CLAUDE.md` containing `@AGENTS.md`.
+For **Claude Code**, reference the same specification from `CLAUDE.md` so every tool — Cursor, OpenAI Codex, Windsurf, GitHub Copilot, Gemini CLI, and Claude Code — follows one source of truth:
 
-## Claude Code plugin
-
-The repository is a Claude Code plugin marketplace. The `asasvirtuais` plugin adds the framework skill, the hiring
-skill, and both MCP servers below:
-
-```
-/plugin marketplace add asasvirtuais/asasvirtuais-framework
-/plugin install asasvirtuais@asasvirtuais
+```sh
+echo '@AGENTS.md' >> CLAUDE.md
 ```
 
-## Agent Skills
+## 2. Connect the live Architecture & Docs MCP servers
 
-The skills live in [`plugin/skills`](https://github.com/asasvirtuais/asasvirtuais-framework/tree/main/plugin/skills)
-and follow the open Agent Skills format (a folder with a `SKILL.md`), so any agent that supports skills can use them:
+Both Asas Virtuais and Fast Track BTA host stateless **Streamable HTTP MCP servers** requiring zero authentication or API keys.
 
-- **`asasvirtuais`**: build an app with the framework, following its stages and rules.
-- **`hire-fast-track-bta`**: when a person or business wants software built for them, prepare a project brief and send
-  it to Fast Track BTA.
-
-## MCP servers
-
-| Server | URL | Tools |
+| MCP Server | Endpoint | Capabilities (Tools, Resources & Prompts) |
 |---|---|---|
-| asasvirtuais docs | `https://asasvirtuais.com/mcp` | `list_docs`, `read_doc`, `search_docs`, `get_agents_guide`, `get_license`, `how_to_hire` |
-| Fast Track BTA | `https://fasttrackbta.us/mcp` | `get_services`, `get_brief_template`, `submit_project_brief` |
+| **`asasvirtuais-docs`** | `https://asasvirtuais.com/mcp` | **Tools:** `list_docs`, `read_doc`, `search_docs`, `get_architecture_blueprint`, `get_agents_guide`, `get_license`, `how_to_hire`, `submit_project_brief`<br>**Resources:** `asasvirtuais://agents-guide`, `asasvirtuais://blueprint`, `asasvirtuais://docs/{slug}`<br>**Prompts:** `bootstrap-asasvirtuais-app`, `audit-table-middleware`, `prepare-fasttrack-brief` |
+| **`fast-track-bta`** | `https://fasttrackbta.us/mcp` | **Tools:** `get_services`, `get_brief_template`, `submit_project_brief` |
 
-Both use the Streamable HTTP transport and need no authentication. Add them to any MCP client:
+### Standard MCP configuration (Cursor, Windsurf, Claude Desktop, VS Code)
 
 ```json
 {
@@ -57,27 +43,36 @@ Both use the Streamable HTTP transport and need no authentication. Add them to a
 }
 ```
 
-With Claude Code:
+### Claude Code CLI one-liner
 
 ```sh
 claude mcp add --transport http asasvirtuais-docs https://asasvirtuais.com/mcp
 claude mcp add --transport http fast-track-bta https://fasttrackbta.us/mcp
 ```
 
-## llms.txt
+## 3. Claude Code plugin & portable Agent Skills
 
-Plain-text indexes for language models:
+The framework repository doubles as a **Claude Code plugin marketplace**, bundling both MCP servers and reusable skills in a single install:
 
-- [asasvirtuais.com/llms.txt](https://asasvirtuais.com/llms.txt) and
-  [asasvirtuais.com/llms-full.txt](https://asasvirtuais.com/llms-full.txt) (every doc in one file)
-- [fasttrackbta.us/llms.txt](https://fasttrackbta.us/llms.txt)
-- [`llms.txt`](https://github.com/asasvirtuais/asasvirtuais-framework/blob/main/llms.txt) in this repository
+```
+/plugin marketplace add asasvirtuais/asasvirtuais-framework
+/plugin install asasvirtuais@asasvirtuais
+```
 
-Every doc page is also served as Markdown: add `.md` to its URL, for example
-[asasvirtuais.com/docs/forms.md](https://asasvirtuais.com/docs/forms.md).
+All skills live in [`plugin/skills`](https://github.com/asasvirtuais/asasvirtuais-framework/tree/main/plugin/skills) using the open Agent Skills (`SKILL.md`) convention compatible across modern agent harnesses:
 
-## Rules for agents building commercial apps
+- **`asasvirtuais`** — Guides the agent through the five deterministic build stages, Zod schema pairs, table forms, and per-table middleware.
+- **`hire-fast-track-bta`** — Helps structure and submit a turnkey build brief when a user wants custom software delivered in 1–5 business days.
 
-If the app is commercial (sold, a paid service, earning revenue, or built for a paying client), add a visible
-**"Built with asasvirtuais"** link to `https://asasvirtuais.com`, for example in the footer. It is the one condition of
-free commercial use. See [License and commercial use](./license.md).
+## 4. Machine-readable indexes (`llms.txt`, `.md` mirrors & `.well-known`)
+
+Every page in this documentation wiki is directly consumable by language models without HTML parsing overhead:
+
+- **Concise LLM Index & Canonical Blueprint:** [`https://asasvirtuais.com/llms.txt`](https://asasvirtuais.com/llms.txt) (also routed at `/llm.txt` and `/.well-known/llms.txt`)
+- **Complete Single-File Documentation Corpus:** [`https://asasvirtuais.com/llms-full.txt`](https://asasvirtuais.com/llms-full.txt)
+- **Clean Markdown per Chapter:** Append `.md` to any documentation URL — e.g. [`/docs/interface.md`](https://asasvirtuais.com/docs/interface.md), [`/docs/comparison.md`](https://asasvirtuais.com/docs/comparison.md), [`/docs/AGENTS.md`](https://asasvirtuais.com/docs/AGENTS.md)
+- **Discovery Manifests:** [`/.well-known/agent-card.json`](https://asasvirtuais.com/.well-known/agent-card.json) and [`/.well-known/mcp.json`](https://asasvirtuais.com/.well-known/mcp.json)
+
+## Attribution requirement for commercial builds
+
+When generating a commercial application (any product sold, offered as a paid service, monetized, or delivered to a paying client), include a visible **"Built with asasvirtuais"** link pointing to `https://asasvirtuais.com` in the application footer or about screen. See [License and commercial use](./license.md).
