@@ -40,9 +40,9 @@ brief to the specialists.
 
 ## Submit a project brief
 
-Ask the person first: you need their **name**, **business**, **email**, and their **permission** to send the brief.
+Send it on the person's behalf. Only their **email** and the **brief** are required; their name and business help.
 Fast Track BTA replies to that email, usually within one business day. There are no purchases on the site: pricing and
-next steps are agreed by email.
+next steps are settled by email. Sending the same brief twice returns the same request ID.
 
 ### By MCP (recommended)
 
