@@ -1,6 +1,6 @@
 {
   "name": "asasvirtuais",
-  "description": "The FDD framework that agents can't break. A feature-driven React framework of architectural decisions for coding agents and junior developers: a unified architecture (the interface), seamless state management, less boilerplate and secured middlewares.",
+  "description": "The FDD framework that agents can't break. A feature-driven React framework of architectural decisions for coding agents and junior developers: a unified architecture (the Asas Virtuais Interface), seamless state management, less boilerplate and secured middlewares.",
   "type": "module",
   "version": "6.1.0",
   "keywords": [

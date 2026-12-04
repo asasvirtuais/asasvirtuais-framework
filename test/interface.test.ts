@@ -87,7 +87,7 @@ function app() {
 
 // ─── Deny by default ──────────────────────────────────────────────────────────
 
-test('a table missing from the switch is refused, for every operation', async () => {
+test('a table missing from the switch is refused, for every method', async () => {
   const { actions } = app()
   for (const op of ['find', 'list', 'create', 'update', 'remove'] as const)
     assert.throws(() => actions[op]({ table: 'users', id: '1', data: {} }), /Unknown table: users/)

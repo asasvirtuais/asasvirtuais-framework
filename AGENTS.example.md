@@ -6,7 +6,7 @@
 
 # asasvirtuais
 
-Database operations go through the interface. Their results land in a reactive index, and every view of a table
+Database reads and writes go through the Asas Virtuais Interface. Their results land in a reactive index, and every view of a table
 follows it. Most of an app is forms on top of tables.
 
 ## About the examples
@@ -20,7 +20,7 @@ tables, and never add a feature, a button or an automation because something lik
 ```
 app/
 ├── schema.ts             # all table schemas
-├── actions.ts            # 'use server' — the interface
+├── actions.ts            # 'use server' — the Asas Virtuais Interface
 ├── db.ts                 # the raw database interface (Prisma, Firestore...)
 ├── providers.tsx         # InterfaceProvider
 └── [route]/
@@ -105,10 +105,10 @@ user asked for that step.
 
 ---
 
-## The interface
+## The Asas Virtuais Interface
 
 Forms, server actions, table middleware, the database and Zod schemas interface with one another through the same
-five operations: `find`, `list`, `create`, `update` and `remove`.
+five methods: `find`, `list`, `create`, `update` and `remove`.
 
 ### Schema
 
@@ -300,7 +300,7 @@ export function DeleteTodo() {
 
 ### Listing
 
-The page provides the rows; a list reads the table's `array`, which follows every operation, and filters it. Wrap
+The page provides the rows; a list reads the table's `array`, which follows every method, and filters it. Wrap
 each item in its `SingleProvider` so it stays in sync:
 
 ```tsx
@@ -323,13 +323,13 @@ Reading or writing one table goes through the interface. Everything else is a se
 
 | Kind | What it does | Where it lives | Its authorization |
 |---|---|---|---|
-| Interface operation | `find`, `list`, `create`, `update` or `remove` on **one** table | `app/actions.ts` → the table's middleware → `app/db.ts` | the table's `middleware.ts` |
+| Interface method | `find`, `list`, `create`, `update` or `remove` on **one** table | `app/actions.ts` → the table's middleware → `app/db.ts` | the table's `middleware.ts` |
 | Server action | everything else: an external API call, an LLM call, any computation | `actions.tsx` of the component that calls it | inside the action |
 | Complex operation | a mutation of two or more tables in one operation | a server action of its own | inside the action |
 
-### An interface operation is one table
+### An interface method is one table
 
-An interface operation reads or writes the table it was called for, and nothing else. The table's middleware decides whether
+An interface method reads or writes the table it was called for, and nothing else. The table's middleware decides whether
 the caller may run it, and that is all it does: it doesn't write to other tables, call external APIs, or run business
 logic. A `create` answers with the row it created. That answer is what the client acts on next.
 
@@ -339,7 +339,7 @@ Server actions are for executing external APIs and calls, LLM calls, and any oth
 does one thing and lives in the `actions.tsx` of the component that calls it, wrapped with `action(...)`.
 
 Server actions are the exception to the rule. They call `app/db.ts` without going through the middleware, because the
-middleware is for interface operations. So each one receives its own authorization logic (in stage 4, with the middleware).
+middleware is for interface methods. So each one receives its own authorization logic (in stage 4, with the middleware).
 Even when that repeats logic, what is a repeated function goes into a file in the project's `lib/`.
 
 When an action's result should be saved, the action returns it, and a form saves it through the interface.
@@ -347,7 +347,7 @@ When an action's result should be saved, the action returns it, and a form saves
 ### Complex operations
 
 When there is a clearly defined need to mutate two tables in one operation, write a server action specific for it. Never
-put that logic into the table middleware, which is defined for the operations of one table. Often a double operation is
+put that logic into the table middleware, which is defined for the methods of one table. Often a double operation is
 just a server action, not that complex.
 
 These are not complex operations:
@@ -477,9 +477,9 @@ straight to `app/db.ts`.
 3. **Use the framework forms for database operations**, including single-column updates. A flag, a status or a name is
    an `UpdateForm` with one field, not a server action. The reactive index updates the UI, so there's no need
    for `useState` copies of rows, manual `set` calls, or revalidation.
-4. **An interface operation is one table.** It goes through `app/actions.ts` and the table's middleware, which
-   centralizes the authorization of that table's operations. Never put the mutation of other tables or the execution of
-   effects in the back-end into an interface operation or its middleware.
+4. **An interface method is one table.** It goes through `app/actions.ts` and the table's middleware, which
+   centralizes the authorization of that table's methods. Never put the mutation of other tables or the execution of
+   effects in the back-end into an interface method or its middleware.
 5. **Everything else is a server action.** External APIs and calls, LLM calls and any other computation live in the
    `actions.tsx` of the component that uses them, one call per action. They call `app/db.ts` without the middleware
    and receive their own authorization logic; repeated functions go into `lib/`. When their result should be saved,

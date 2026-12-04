@@ -374,7 +374,7 @@ service and the module, and has to know how the container resolves them. Leaving
 it, and nothing in the file says so. NestJS is a backend only: the frontend, its state and its forms are a second
 project.
 
-**With asasvirtuais.** The answer is one function in one file. Every operation on the table goes through it.
+**With asasvirtuais.** The answer is one function in one file. Every method on the table goes through it.
 
 ## Why this matters more when an AI writes the code
 

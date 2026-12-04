@@ -16,7 +16,7 @@ export type DatabaseReadable<D extends DatabaseSchema> = { [T in keyof D]: Reada
 export type DatabaseWritable<D extends DatabaseSchema> = { [T in keyof D]: WritableOf<D[T]> }[keyof D]
 
 /**
- * What `asasvirtuaisInterface` receives: the five operations of the interface, with props typed by the schema.
+ * What `asasvirtuaisInterface` receives: the five methods of the interface, with props typed by the schema.
  * The methods usually pass to the raw database interface, which answers for every table, so their
  * results are taken as the rows the schema declares.
  */

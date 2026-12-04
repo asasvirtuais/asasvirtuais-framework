@@ -1,14 +1,14 @@
 ---
-title: The interface
+title: The Asas Virtuais Interface
 description: How forms, server actions, middleware, the database and Zod schemas interface with one another, the reactive index that keeps every view in sync, providers, table forms and queries.
 order: 4
 section: Core concepts
 ---
 
-# The interface
+# The Asas Virtuais Interface
 
-The interface is how the parts of an asasvirtuais app connect: forms, server actions, table middleware, the database
-and Zod schemas all interface with one another through the same five operations, `find`, `list`, `create`, `update`
+The Asas Virtuais Interface is how the parts of an asasvirtuais app connect: forms, server actions, table middleware, the database
+and Zod schemas all interface with one another through the same five methods, `find`, `list`, `create`, `update`
 and `remove`, typed by the schema. Their results land in a reactive index, and every view of a table follows it. Most
 of an app is forms on top of tables.
 
@@ -197,7 +197,7 @@ export function DeleteTodo() {
 
 ## Listing
 
-The page provides the rows; a list reads the table's `array`, which follows every operation, and filters it. Wrap
+The page provides the rows; a list reads the table's `array`, which follows every method, and filters it. Wrap
 each item in its `SingleProvider` so it stays in sync:
 
 ```tsx

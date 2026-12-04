@@ -33,8 +33,8 @@ The docs are the human-readable version of `AGENTS.md`. Each section of the file
 | Structure | [Getting started: project structure](./getting-started.md#project-structure) |
 | Building an app | [Building an app](./building-an-app.md) |
 | Form | [Forms](./forms.md) |
-| The interface (schema, the interface file, errors, providers and hooks, `SingleProvider`, forms, listing) | [The interface](./interface.md) |
-| Server code (interface operations, server actions, complex operations, derived state) | [Server code](./server-code.md) |
+| The Asas Virtuais Interface (schema, the interface file, errors, providers and hooks, `SingleProvider`, forms, listing) | [The Asas Virtuais Interface](./interface.md) |
+| Server code (interface methods, server actions, complex operations, derived state) | [Server code](./server-code.md) |
 | Workflows, custom features | [Workflows and custom features](./workflows.md) |
 | Table middleware | [Table middleware and security](./middleware.md) |
 | Rules 1 to 16 | [The rules](./rules.md) |

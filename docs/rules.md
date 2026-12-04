@@ -1,6 +1,6 @@
 ---
 title: The rules
-description: The 16 rules of AGENTS.md, explained with examples. Build only what was asked, forms for every database operation, one table per interface operation, pages that hand their data down, component directories, atomic packages.
+description: The 16 rules of AGENTS.md, explained with examples. Build only what was asked, forms for every database operation, one table per interface method, pages that hand their data down, component directories, atomic packages.
 order: 7.5
 section: Core concepts
 ---
@@ -43,7 +43,7 @@ array.map(t => (
 ```
 
 The provider follows the table's index, so the item updates when any form changes that row. A prop would be a copy
-that goes stale. See [The interface](./interface.md#one-record-singleprovider).
+that goes stale. See [The Asas Virtuais Interface](./interface.md#one-record-singleprovider).
 
 ## 3. Use the framework forms for database operations
 
@@ -69,11 +69,11 @@ export function ArchiveProject() {
 The reactive index updates the UI, so there are no `useState` copies of rows, no manual `set` calls and no
 revalidation. See [Forms](./forms.md).
 
-## 4. An interface operation is one table
+## 4. An interface method is one table
 
 It goes through `app/actions.ts` and the table's middleware, which centralizes the authorization of that table's
-operations. Never put the mutation of other tables, or effects in the back-end (emails, external APIs, LLM calls),
-into an interface operation or its middleware. See [Server code](./server-code.md#an-interface-operation-is-one-table)
+methods. Never put the mutation of other tables, or effects in the back-end (emails, external APIs, LLM calls),
+into an interface method or its middleware. See [Server code](./server-code.md#an-interface-method-is-one-table)
 and [Table middleware](./middleware.md).
 
 ## 5. Everything else is a server action

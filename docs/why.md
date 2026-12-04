@@ -26,8 +26,8 @@ every refactor breaks one of them. asasvirtuais answers those questions once, an
 
 What you get, concretely:
 
-- **A unified architecture, the interface.** Forms, server actions, table middleware, the database and Zod schemas
-  interface with one another through five operations (`find`, `list`, `create`, `update`, `remove`), the same for
+- **A unified architecture, the Asas Virtuais Interface.** Forms, server actions, table middleware, the database and Zod schemas
+  interface with one another through five methods (`find`, `list`, `create`, `update`, `remove`), the same for
   every table.
 - **Seamless state management.** Every result of the interface lands in a reactive per-table index, and every view of
   that table follows it.
@@ -81,13 +81,13 @@ One path, the same for every table:
 ```
 
 The client side of this is in [`packages/context.tsx`](https://github.com/asasvirtuais/asasvirtuais-framework/blob/main/packages/context.tsx):
-each operation of `useTableProvider` calls the interface and writes the result into the index (`index.set` on find,
+each method of `useTableProvider` calls the interface and writes the result into the index (`index.set` on find,
 list, create and update, `index.unset` on remove). Pages fetch on the server and seed the same index with `asAbove`,
-so server-rendered rows and client writes are one state. See [The interface](./interface.md).
+so server-rendered rows and client writes are one state. See [The Asas Virtuais Interface](./interface.md).
 
 ### What the architecture imposes
 
-- **One interface for every table.** Database operations go through `app/actions.ts` and the table's middleware. There
+- **One interface for every table.** Database reads and writes go through `app/actions.ts` and the table's middleware. There
   is no per-feature endpoint.
 - **One middleware per table**, in `packages/{model}/middleware.ts`, holding every rule of that table.
 - **One state for rows**: the table's index. No `useState` copies of rows, no refetching, no cache keys.
@@ -126,7 +126,7 @@ a permission check per endpoint. The comparison page shows each of these side by
 ### How permissions work, and where they are checked
 
 On the server, in one file per table. The middleware wraps the raw database interface with `asasvirtuaisInterface`
-and decides each of the five operations:
+and decides each of the five methods:
 
 ```ts
 // packages/todos/middleware.ts
@@ -171,7 +171,7 @@ function middleware(table?: string): TableInterface<any, any> {
 
 ### Reads and writes
 
-Both go through the same middleware: `find` and `list` are operations of the interface like the writes, so read rules
+Both go through the same middleware: `find` and `list` are methods of the interface like the writes, so read rules
 (row ownership, tenant scoping) sit next to write rules in the same file. On writes, the middleware also enforces the
 writable schema at runtime: fields outside it are dropped before your code runs, and data that breaks it is refused
 with `Invalid data`. On `update`, only the fields sent are checked and kept, so schema defaults never overwrite stored
@@ -184,7 +184,7 @@ it from the row it returns.
 
 - **Structurally**: a feature is a form on a table, and a form calls the interface. The path of least resistance goes
   through the middleware.
-- **By rule**: `AGENTS.md` rules 3 to 5. Use the framework forms for every database operation; an interface operation
+- **By rule**: `AGENTS.md` rules 3 to 5. Use the framework forms for every database operation; an interface method
   is one table and goes through `app/actions.ts` and the middleware; everything else is a server action with its own
   authorization.
 - **By audit**: only middlewares and server actions may touch the database. One command lists every file that does:
@@ -218,7 +218,7 @@ following every endpoint. See [Table middleware and security](./middleware.md).
 - **[`AGENTS.md`](https://github.com/asasvirtuais/asasvirtuais-framework/blob/main/AGENTS.example.md)**: copied into
   every app. The structure, the five build stages, the whole API by example, and 16 numbered
   [rules](./rules.md) such as "use the framework forms for database operations", "an interface
-  operation is one table", "don't write a status the relations already hold" and "build only what was asked".
+  method is one table", "don't write a status the relations already hold" and "build only what was asked".
 - **Agent Skills and a Claude Code plugin**: the repository is a plugin marketplace with the `asasvirtuais` skill. See
   [Coding agents](./coding-agents.md).
 - **A docs MCP server** at `https://asasvirtuais.com/mcp` (Streamable HTTP): `list_docs`, `read_doc`, `search_docs`,

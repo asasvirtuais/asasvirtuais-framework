@@ -1,6 +1,6 @@
 ---
 title: Getting started
-description: Install asasvirtuais, set up the interface file and providers, and build your first table with forms in a Next.js app.
+description: Install asasvirtuais, set up the Asas Virtuais Interface file and providers, and build your first table with forms in a Next.js app.
 order: 2
 section: Start here
 ---
@@ -32,7 +32,7 @@ Claude Code plugin.
 ```
 app/
 ├── schema.ts             # all table schemas
-├── actions.ts            # 'use server': the interface
+├── actions.ts            # 'use server': the Asas Virtuais Interface
 ├── db.ts                 # the raw database interface (Prisma, Postgres, Firestore...)
 ├── providers.tsx         # InterfaceProvider
 └── [route]/
@@ -69,7 +69,7 @@ import { schema as todos } from '@/packages/todos/schema'
 export const schema = { todos }
 ```
 
-## 2. Expose the interface
+## 2. Expose the Asas Virtuais Interface
 
 Five server actions make up the interface, the whole backend. They pass straight to your database until the
 [table middleware](./middleware.md) is written.
@@ -168,5 +168,5 @@ See [License and commercial use](./license.md).
 ## Next
 
 - [Forms](./forms.md)
-- [The interface](./interface.md)
+- [The Asas Virtuais Interface](./interface.md)
 - [Building an app](./building-an-app.md)

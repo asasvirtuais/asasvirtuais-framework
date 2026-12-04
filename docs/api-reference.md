@@ -57,7 +57,7 @@ Render props and `useForm()`: `fields`, `setField`, `setFields`, `submit`, `call
 | `TablesProvider` | `tables` (schemas by table name), mounted without rows |
 | `SingleProvider` | `id`, `table`, `schema`; children or a render prop `({ single }) => ...` |
 
-`useTable(table, schema)` returns the table's index (`array`, `index`, `set`, `unset`, `setIndex`) and the operations
+`useTable(table, schema)` returns the table's index (`array`, `index`, `set`, `unset`, `setIndex`) and the methods
 `find`, `list`, `create`, `update`, `remove`, each with `.trigger(props)`.
 
 ## Interface

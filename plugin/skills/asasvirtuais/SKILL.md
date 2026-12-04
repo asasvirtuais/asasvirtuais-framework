@@ -1,6 +1,6 @@
 ---
 name: asasvirtuais
-description: Build or change a React / Next.js app with the asasvirtuais framework (forms on top of tables, the interface, table middleware). Use when the project depends on `asasvirtuais`, has an AGENTS.md from asasvirtuais, or the user asks to build an app with asasvirtuais.
+description: Build or change a React / Next.js app with the asasvirtuais framework (forms on top of tables, the Asas Virtuais Interface, table middleware). Use when the project depends on `asasvirtuais`, has an AGENTS.md from asasvirtuais, or the user asks to build an app with asasvirtuais.
 ---
 
 # Building with asasvirtuais
@@ -17,14 +17,14 @@ instead of inventing new ones: that is what keeps the architecture from breaking
 
 ## The decisions, in short
 
-- **Structure.** `app/schema.ts`, `app/actions.ts` (the interface), `app/db.ts` (raw database),
+- **Structure.** `app/schema.ts`, `app/actions.ts` (the Asas Virtuais Interface), `app/db.ts` (raw database),
   `app/providers.tsx`. One package per table: `packages/{model}/` with `schema.ts`, `fields.tsx`, `forms.tsx`,
   `components.tsx`, `providers.tsx`, `hooks.tsx`, `middleware.ts`.
 - **Stages, in order.** 1. data modeling, 2. layout and routes, 3. pages, forms and server actions, 4. middleware and
   authorization, 5. workflows and custom features.
 - **Database operations are table forms** (`CreateForm`, `UpdateForm`, `FilterForm`), including one-column updates.
   No `useState` copies of rows, no manual refetching, no revalidation.
-- **An interface operation is one table.** Authorization lives in that table's `middleware.ts`, nothing else does.
+- **An interface method is one table.** Authorization lives in that table's `middleware.ts`, nothing else does.
 - **Everything else is a server action** in the `actions.tsx` of the component that calls it, wrapped with
   `action(...)`, with its own authorization.
 - **Pages hand their data down.** `page.tsx` fetches rows on the server and passes them as `asAbove` to the table's

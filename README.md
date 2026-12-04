@@ -29,8 +29,8 @@ a little differently each time, and the codebase drifts until it breaks.
 asasvirtuais answers them once. It is a framework of architectural decisions, for junior developers and coding
 agents alike:
 
-- **A unified architecture: the interface.** Forms, server actions, table middleware, the database and Zod schemas
-  all interface with one another through one layer, called the interface. Every table is read and written the same
+- **A unified architecture: the Asas Virtuais Interface.** Forms, server actions, table middleware, the database and Zod schemas
+  all interface with one another through one layer, called the Asas Virtuais Interface. Every table is read and written the same
   way, from the form to the database.
 - **Seamless state management.** A save lands in a reactive index, and every view of that table follows it. No
   `useState` copies of rows, no refetching, no cache keys.
@@ -119,7 +119,7 @@ Using Claude Code? Install the plugin (skills plus the docs MCP server):
 | | |
 |---|---|
 | **Start here** | [Introduction](./docs/introduction.md) · [Why this framework?](./docs/why.md) · [Getting started](./docs/getting-started.md) · [Comparison](./docs/comparison.md) · [For AI assistants](./docs/ai-assistants.md) |
-| **Core concepts** | [Forms](./docs/forms.md) · [The interface](./docs/interface.md) · [Server code](./docs/server-code.md) · [Middleware and security](./docs/middleware.md) · [Workflows](./docs/workflows.md) · [Adapters](./docs/adapters.md) |
+| **Core concepts** | [Forms](./docs/forms.md) · [The Asas Virtuais Interface](./docs/interface.md) · [Server code](./docs/server-code.md) · [Middleware and security](./docs/middleware.md) · [Workflows](./docs/workflows.md) · [Adapters](./docs/adapters.md) |
 | **Guides** | [Building an app](./docs/building-an-app.md) · [Coding agents](./docs/coding-agents.md) |
 | **Reference** | [API reference](./docs/api-reference.md) · [FAQ](./docs/faq.md) · [AGENTS.example.md](./AGENTS.example.md) |
 | **Company** | [Case study](https://asasvirtuais.com/never-broke-architecture) · [Hire us](./docs/hire.md) · [License](./docs/license.md) · [Support](./docs/support.md) |

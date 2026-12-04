@@ -17,8 +17,8 @@ Most React and Next.js stacks leave foundational architectural choices open on e
 
 ## What it gives you
 
-- **A unified architecture: the interface.** Declarative forms, Next.js Server Actions, per-table middleware, database adapters, and Zod schemas connect through one five-operation contract (`find`, `list`, `create`, `update`, `remove`). Every domain table is queried and mutated through the exact same typed path.
-- **Seamless state management.** Every Interface operation merges its returned records into an in-memory reactive table index on the client. Every list, detail view, counter, and summary subscribed to that table updates automatically—with zero `useState` row copies, zero `revalidatePath` calls, and zero cache-key invalidation.
+- **A unified architecture: the Asas Virtuais Interface.** Declarative forms, Next.js Server Actions, per-table middleware, database adapters, and Zod schemas connect through one five-method contract (`find`, `list`, `create`, `update`, `remove`). Every domain table is queried and mutated through the exact same typed path.
+- **Seamless state management.** Every Interface method merges its returned records into an in-memory reactive table index on the client. Every list, detail view, counter, and summary subscribed to that table updates automatically—with zero `useState` row copies, zero `revalidatePath` calls, and zero cache-key invalidation.
 - **Less boilerplate.** A feature is a declarative form on top of a typed table. The wiring between the screen and the database—endpoints, fetch handlers, loading and error state—already exists.
 - **Feature-driven development.** Every feature is built in the exact same order across the exact same files: data modeling, server-fetched route layouts, declarative forms and external actions, per-table authorization middleware, and workflows. Coding agents, junior developers, and principal architects produce uniform, refactor-safe code from one clear instruction per feature.
 - **Secured middlewares.** All reads and writes for a domain model pass through `packages/{model}/middleware.ts`—a plain TypeScript file with no decorators or dependency injection containers. You write the rules yourself, and the middleware parses every write with the table's `writable` Zod schema at runtime, so clients can only send writable fields.
@@ -69,4 +69,4 @@ Built for **React 19**, **TypeScript**, and **Zod 4**, with first-class ergonomi
 - [Limitations](./limitations.md) — What it asks of you, and what it leaves to your stack.
 - [Getting started](./getting-started.md) — Install `asasvirtuais`, wire `InterfaceProvider`, and ship your first table in minutes.
 - [Stack comparison](./comparison.md) — Side-by-side code comparison with Next.js Server Actions, TanStack Query, tRPC, React Hook Form, Supabase, and NestJS.
-- [The interface](./interface.md) — Deep dive into schemas, reactive table indexes, and providers.
+- [The Asas Virtuais Interface](./interface.md) — Deep dive into schemas, reactive table indexes, and providers.
