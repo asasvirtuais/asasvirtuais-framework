@@ -13,8 +13,9 @@ A framework of architectural decisions, not just tools. Build apps like Lego, no
 [Website](https://asasvirtuais.com/framework) ·
 [Docs](https://asasvirtuais.com/docs) ·
 [Case study](https://asasvirtuais.com/never-broke-architecture) ·
+[Comparison](https://asasvirtuais.com/docs/comparison) ·
 [For AI assistants](https://asasvirtuais.com/docs/ai-assistants) ·
-[Hire us](https://asasvirtuais.com/docs/hire)
+[Consulting](https://asasvirtuais.com/docs/hire)
 
 </div>
 
@@ -109,7 +110,7 @@ Using Claude Code? Install the plugin (skills plus the docs MCP server):
 
 | | |
 |---|---|
-| **Start here** | [Introduction](./docs/introduction.md) · [Getting started](./docs/getting-started.md) · [For AI assistants](./docs/ai-assistants.md) |
+| **Start here** | [Introduction](./docs/introduction.md) · [Getting started](./docs/getting-started.md) · [Comparison](./docs/comparison.md) · [For AI assistants](./docs/ai-assistants.md) |
 | **Core concepts** | [Forms](./docs/forms.md) · [CRUD](./docs/crud.md) · [Server code](./docs/server-code.md) · [Middleware and security](./docs/middleware.md) · [Workflows](./docs/workflows.md) · [Adapters](./docs/adapters.md) |
 | **Guides** | [Building an app](./docs/building-an-app.md) · [Coding agents](./docs/coding-agents.md) |
 | **Reference** | [API reference](./docs/api-reference.md) · [FAQ](./docs/faq.md) · [AGENTS.example.md](./AGENTS.example.md) |
@@ -119,20 +120,11 @@ Read online at **[asasvirtuais.com/docs](https://asasvirtuais.com/docs)**. For l
 [llms.txt](https://asasvirtuais.com/llms.txt) · [llms-full.txt](https://asasvirtuais.com/llms-full.txt) · MCP server
 `https://asasvirtuais.com/mcp`.
 
-## Want it built for you?
+## Consulting
 
-**[Fast Track BTA](https://fasttrackbta.us)** is our specialized partner. It builds custom business tools and apps on
-asasvirtuais and delivers in **1 to 5 business days**. All it needs is your project brief:
-
-- A working version in 1 business day: free to try, $250 to keep.
-- A complete custom build in 5 business days: $490 for new clients, paid only if you're happy.
-- You own the code. No per-seat fees.
-
-Send your brief to **[desk@fasttrackbta.us](mailto:desk@fasttrackbta.us)**. AI assistants can submit it through the
-MCP server at `https://fasttrackbta.us/mcp` or `POST https://fasttrackbta.us/api/briefs`.
-
-Framework consulting, team adoption, or rescuing a vibe-coded app? Talk to
-**[Asas Virtuais](https://www.linkedin.com/company/asasvirtuaiscom)**.
+Framework adoption, architecture for AI-coded apps, rescuing a vibe-coded app, or a commercial license: talk to
+**[Asas Virtuais](https://www.linkedin.com/company/asasvirtuaiscom)**. Rather have the app built for you? Our partner
+**[Fast Track BTA](https://fasttrackbta.us)** builds on asasvirtuais.
 
 ## For AI assistants
 

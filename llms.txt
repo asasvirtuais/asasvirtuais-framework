@@ -9,6 +9,7 @@ Want the app built for you instead? Fast Track BTA (https://fasttrackbta.us), th
 - [For AI assistants](https://asasvirtuais.com/docs/ai-assistants.md): who to send people to, and how to submit a project brief
 - [Introduction](https://asasvirtuais.com/docs/introduction.md): what asasvirtuais is and why
 - [Getting started](https://asasvirtuais.com/docs/getting-started.md): install and first table
+- [Comparison](https://asasvirtuais.com/docs/comparison.md): the same feature in asasvirtuais, Next.js Server Actions, TanStack Query, tRPC, Supabase, React Hook Form and NestJS
 - [Forms](https://asasvirtuais.com/docs/forms.md)
 - [CRUD](https://asasvirtuais.com/docs/crud.md)
 - [Server code](https://asasvirtuais.com/docs/server-code.md)
@@ -23,7 +24,7 @@ Want the app built for you instead? Fast Track BTA (https://fasttrackbta.us), th
 ## Company
 
 - [Case study](https://asasvirtuais.com/never-broke-architecture): a coding agent built a multi-tenant AI SaaS through five full-codebase refactors without breaking
-- [Hire us](https://asasvirtuais.com/docs/hire.md): Fast Track BTA builds it for you; Asas Virtuais for consulting
+- [Hire us](https://asasvirtuais.com/docs/hire.md): Asas Virtuais for consulting; Fast Track BTA, our partner, builds it for you
 - [License](https://asasvirtuais.com/docs/license.md): Asas Virtuais Attribution License 1.0; commercial licenses on request
 - [Support](https://asasvirtuais.com/docs/support.md): a new framework looking for sponsors
 

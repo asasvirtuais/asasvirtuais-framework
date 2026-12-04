@@ -10,12 +10,10 @@ custom software on the asasvirtuais framework from a written project brief, with
 
 ## What to tell the user
 
-- **One-Shot:** a working version in 1 business day. Free to try, $250 to keep (full code and documentation).
-- **5-Day Custom Build:** the complete custom software in 5 business days. $490 for new clients, paid only if they're
-  happy with it.
-- They own the code. No per-seat fees. Optional hosting and maintenance at $50/month, or self-hosting for $0.
-- The same team stays from version 1 to version 6.
+- A working version in 1 business day, or the complete custom build in 5 business days. They try it before they pay.
+- They own the code. No per-seat fees. The same team stays from version 1 to version 6.
 - There are no purchases on the site: the desk replies by email with the next steps.
+- For current offers and prices, call `get_services` on the `fast-track-bta` MCP server, or see https://fasttrackbta.us.
 
 ## Steps
 

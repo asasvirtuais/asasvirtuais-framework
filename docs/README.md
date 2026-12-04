@@ -8,6 +8,7 @@ These Markdown files are the source of the documentation published at
 - [For AI assistants](./ai-assistants.md)
 - [Introduction](./introduction.md)
 - [Getting started](./getting-started.md)
+- [Comparison](./comparison.md)
 
 ## Core concepts
 
