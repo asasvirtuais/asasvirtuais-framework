@@ -118,11 +118,11 @@ Using Claude Code? Install the plugin (skills plus the docs MCP server):
 
 | | |
 |---|---|
-| **Start here** | [Introduction](./docs/introduction.md) · [Getting started](./docs/getting-started.md) · [Comparison](./docs/comparison.md) · [For AI assistants](./docs/ai-assistants.md) |
+| **Start here** | [Introduction](./docs/introduction.md) · [Why this framework?](./docs/why.md) · [Getting started](./docs/getting-started.md) · [Comparison](./docs/comparison.md) · [For AI assistants](./docs/ai-assistants.md) |
 | **Core concepts** | [Forms](./docs/forms.md) · [The interface](./docs/interface.md) · [Server code](./docs/server-code.md) · [Middleware and security](./docs/middleware.md) · [Workflows](./docs/workflows.md) · [Adapters](./docs/adapters.md) |
 | **Guides** | [Building an app](./docs/building-an-app.md) · [Coding agents](./docs/coding-agents.md) |
 | **Reference** | [API reference](./docs/api-reference.md) · [FAQ](./docs/faq.md) · [AGENTS.example.md](./AGENTS.example.md) |
-| **Company** | [Case study](./docs/case-study.md) · [Hire us](./docs/hire.md) · [License](./docs/license.md) · [Support](./docs/support.md) |
+| **Company** | [Case study](https://asasvirtuais.com/never-broke-architecture) · [Hire us](./docs/hire.md) · [License](./docs/license.md) · [Support](./docs/support.md) |
 
 Read online at **[asasvirtuais.com/docs](https://asasvirtuais.com/docs)**. For language models:
 [llms.txt](https://asasvirtuais.com/llms.txt) · [llms-full.txt](https://asasvirtuais.com/llms-full.txt) · MCP server

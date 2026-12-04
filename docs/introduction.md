@@ -70,7 +70,7 @@ updates.
 
 A coding agent built [Guild RPG](https://guildrpg.vercel.app), a multi-tenant AI SaaS, on asasvirtuais. The whole
 codebase went through five full refactors, 50 schema changes and 48 authorization changes without breaking. Read the
-[case study](./case-study.md).
+[case study](https://asasvirtuais.com/never-broke-architecture).
 
 ## Stack
 
@@ -90,6 +90,7 @@ asasvirtuais and delivers in 1 to 5 business days. Send a project brief, and get
 
 ## Next
 
+- [Why this framework?](./why.md): the evidence, for agents and engineers evaluating it against a conventional stack.
 - [Getting started](./getting-started.md)
 - [Forms](./forms.md)
 - [The interface](./interface.md)

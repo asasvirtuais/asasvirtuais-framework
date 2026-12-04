@@ -57,7 +57,10 @@ export const remove = action(async (props: RemoveProps) => middleware(props.tabl
 - **One secured door per domain.** Every read and write of a table goes through its middleware. There is no second
   path to the data from the client.
 - **Deny by default.** A table not listed in `middleware()` throws `Unknown table`. Nothing is exposed by accident.
-- **Writable schemas.** A user can only send the fields in the table's `writable` schema.
+- **Writable schemas, enforced at runtime.** A middleware made with `asasvirtuaisInterface(schema, …)` parses `data`
+  with the table's `writable` schema before `create` and `update` run. Fields outside it are dropped, and data that
+  breaks it is refused with `Invalid data`. On `update` only the fields sent are checked and kept, so defaults never
+  overwrite stored values. Server-set fields (owner, tenant, timestamps) are added inside the middleware, after the parse.
 - **Server actions carry their own checks.** What doesn't go through the interface has its authorization inside the action.
 - **Fail fast.** Throw `new Error('Unauthorized')` or `new Error('Forbidden')`, and call `notFound()` for missing
   records.

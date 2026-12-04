@@ -2,7 +2,7 @@
   "name": "asasvirtuais",
   "description": "The FDD framework that agents can't break. A feature-driven React framework of architectural decisions for coding agents and junior developers: a unified architecture (the interface), seamless state management, less boilerplate and secured middlewares.",
   "type": "module",
-  "version": "6.0.1",
+  "version": "6.1.0",
   "keywords": [
     "react",
     "nextjs",
@@ -46,7 +46,9 @@
     "packages": "./packages"
   },
   "scripts": {
-    "dev": "next dev"
+    "dev": "next dev",
+    "test": "node --test 'test/*.test.ts'",
+    "typecheck": "tsc --noEmit"
   },
   "files": [
     "packages",
@@ -55,7 +57,8 @@
     "docs",
     "llms.txt",
     "LICENSE",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "exports": {
     "./package.json": "./package.json",
@@ -106,5 +109,6 @@
   },
   "peerDependencies": {
     "react": "^19.2.4"
-  }
+  },
+  "packageManager": "pnpm@10.28.0"
 }

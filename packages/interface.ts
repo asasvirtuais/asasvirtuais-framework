@@ -31,14 +31,40 @@ export interface InterfaceImplementation<Readable, Writable> {
 /**
  * Types an interface with a schema.
  *
- * - With one table's schema (`{ readable, writable }`) it is that table's interface: the table middleware.
+ * - With one table's schema (`{ readable, writable }`) it is that table's interface: the table middleware. `create`
+ *   and `update` then parse `data` with the writable schema before the implementation runs (see `parseWritable`).
  * - With the database schema (`{ todos, tags }`) it is the interface for every table: `app/actions.ts`,
  *   adapters, the `InterfaceProvider`.
  */
 export function asasvirtuaisInterface<S extends TableSchema>(schema: S, implementation: InterfaceImplementation<ReadableOf<S>, WritableOf<S>>): TableInterface<ReadableOf<S>, WritableOf<S>>
 export function asasvirtuaisInterface<D extends DatabaseSchema>(schema: D, implementation: InterfaceImplementation<DatabaseReadable<D>, DatabaseWritable<D>>): TableInterface<DatabaseReadable<D>, DatabaseWritable<D>>
 export function asasvirtuaisInterface(schema: TableSchema | DatabaseSchema, implementation: InterfaceImplementation<any, any>): TableInterface<any, any> {
-  return implementation
+  if (!isTableSchema(schema)) return implementation
+  const writable = schema.writable
+  return {
+    ...implementation,
+    create: async (props) => implementation.create({ ...props, data: parseWritable(writable, props.data) }),
+    update: async (props) => implementation.update({ ...props, data: parseWritable(writable, props.data, true) }),
+  }
+}
+
+/**
+ * The writable schema, enforced at runtime by the table middleware: fields outside it are dropped, and fields that
+ * don't match it throw before the implementation runs. On update only the fields sent are checked and kept, so
+ * defaults never overwrite stored values. Server-set fields (owner, timestamps) are added inside the middleware.
+ */
+export function parseWritable(writable: TableSchema['writable'], data: unknown, partial = false): any {
+  if (typeof data !== 'object' || data === null || Array.isArray(data))
+    throw new Error('Invalid data: expected an object')
+  const result = partial
+    ? z.object(Object.fromEntries(Object.keys(data).filter(key => key in writable.shape).map(key => [key, writable.shape[key]]))).safeParse(data)
+    : writable.safeParse(data)
+  if (!result.success) throw new Error(`Invalid data\n${z.prettifyError(result.error)}`)
+  return result.data
+}
+
+function isTableSchema(schema: TableSchema | DatabaseSchema): schema is TableSchema {
+  return typeof (schema as any).readable?.safeParse === 'function' && typeof (schema as any).writable?.safeParse === 'function'
 }
 
 export interface TableSchema { readable: z.ZodObject<z.ZodRawShape>, writable: z.ZodObject<z.ZodRawShape> }

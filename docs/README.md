@@ -7,6 +7,7 @@ These Markdown files are the source of the documentation published at
 
 - [For AI assistants](./ai-assistants.md)
 - [Introduction](./introduction.md)
+- [Why this framework?](./why.md)
 - [Getting started](./getting-started.md)
 - [Comparison](./comparison.md)
 
@@ -31,7 +32,6 @@ These Markdown files are the source of the documentation published at
 
 ## Company
 
-- [Never Broke Architecture](./case-study.md)
 - [Hire us](./hire.md)
 - [License and commercial use](./license.md)
 - [Support asasvirtuais](./support.md)
