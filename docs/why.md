@@ -333,7 +333,8 @@ agent would, and the [Comparison](./comparison.md) for the code you would otherw
 
 ## Limitations
 
-asasvirtuais makes you do software architecture, and it gives you the recipe, not the infrastructure. See
+asasvirtuais makes you do software architecture. Your AI programs only the app's rules and its user interface;
+scaling and performance are not what it solves, and it doesn't stop you from solving them. See
 [Limitations](./limitations.md).
 
 ## Next
