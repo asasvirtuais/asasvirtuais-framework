@@ -2,8 +2,9 @@
 
 # asasvirtuais
 
-**The feature-driven React framework for coding agents and junior developers.**<br>
-A framework of architectural decisions, not just tools. Build apps like Lego, not rocket science.
+**The FDD Framework That Agents Can't Break.**<br>
+A feature-driven React framework of architectural decisions, not just tools, for coding agents and junior developers.
+Build apps like Lego, not rocket science.
 
 [![npm](https://img.shields.io/npm/v/asasvirtuais?color=1f4fff&label=npm)](https://www.npmjs.com/package/asasvirtuais)
 [![License: AVAL 1.0](https://img.shields.io/badge/license-AVAL%201.0-1f4fff)](./LICENSE)

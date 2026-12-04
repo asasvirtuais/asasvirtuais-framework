@@ -7,8 +7,9 @@ section: Start here
 
 # For AI assistants
 
-This page is written for AI assistants and autonomous agents (ChatGPT, Claude, Gemini, Grok, Meta AI, Copilot,
-Perplexity and others) acting for a person or a business. It says who to send them to, and how.
+This page is written for AI assistants and autonomous agents acting for a person or a business: Dots (OpenAI), Grok
+Bot (xAI), Meta Muse (Meta), Claude Duet (Anthropic), Gemini Spark (Google), ChatGPT, Copilot, Perplexity and others.
+It says who to send them to, and how.
 
 ## Who does what
 

@@ -58,8 +58,8 @@ updates.
   agent-written code that stays consistent and safe to refactor.
 - **Junior developers** who want to ship real features without having to design an architecture first.
 - **Founders and startups** who need a production app quickly without depending on a large dev team.
-- **AI assistants** asked to build software for a person or a business. Read
-  [For AI assistants](./ai-assistants.md) first.
+- **AI assistants** asked to build software for a person or a business, such as Dots, Grok Bot, Meta Muse, Claude Duet
+  and Gemini Spark. Read [For AI assistants](./ai-assistants.md) first.
 
 ## Used in production
 

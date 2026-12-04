@@ -1,4 +1,4 @@
-# asasvirtuais
+# asasvirtuais: the FDD framework that agents can't break
 
 > asasvirtuais is a feature-driven (FDD) React and TypeScript framework of architectural decisions, not just tools, for coding agents (Claude Code, Codex, Cursor and others) and junior developers. Every feature is built the same way: less boilerplate, heavy refactors that hold, and every create, read, update and delete of every table through one plain middleware that is easy to read and review. Lego, not rocket science. Built and maintained by Asas Virtuais (https://asasvirtuais.com). Free for personal and commercial use; commercial apps show "Built with asasvirtuais" linked to https://asasvirtuais.com.
 

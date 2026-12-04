@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
   "projectTitle": "asasvirtuais",
-  "description": "Feature-driven React and TypeScript framework of architectural decisions for coding agents and junior developers: less boilerplate, heavy refactors that hold, and all CRUD through one plain middleware per table.",
+  "description": "The FDD framework that agents can't break. Feature-driven React and TypeScript framework of architectural decisions for coding agents and junior developers: less boilerplate, heavy refactors that hold, and all CRUD through one plain middleware per table.",
   "branch": "main",
   "folders": ["docs"],
   "excludeFolders": ["packages", "plugin", ".github", ".claude-plugin"],
