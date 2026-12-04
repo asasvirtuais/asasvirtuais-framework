@@ -1,7 +1,46 @@
 {
   "name": "asasvirtuais",
+  "description": "React framework of architectural decisions for apps written by coding agents: forms on top of tables, one CRUD interface, a reactive index and table middleware.",
   "type": "module",
   "version": "6.0.0",
+  "keywords": [
+    "react",
+    "nextjs",
+    "framework",
+    "crud",
+    "forms",
+    "typescript",
+    "zod",
+    "ai",
+    "coding-agents",
+    "claude-code",
+    "agents-md",
+    "fdd",
+    "architecture"
+  ],
+  "homepage": "https://asasvirtuais.com/framework",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asasvirtuais/asasvirtuais-framework.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asasvirtuais/asasvirtuais-framework/issues"
+  },
+  "author": {
+    "name": "Asas Virtuais",
+    "email": "icaro@asasvirtuais.dev",
+    "url": "https://asasvirtuais.com"
+  },
+  "funding": [
+    {
+      "type": "buymeacoffee",
+      "url": "https://buymeacoffee.com/asasvirtuais.dev"
+    },
+    {
+      "type": "individual",
+      "url": "https://asasvirtuais.com/docs/support"
+    }
+  ],
   "license": "SEE LICENSE IN LICENSE",
   "directories": {
     "packages": "./packages"
@@ -12,7 +51,11 @@
   "files": [
     "packages",
     "tsconfig.json",
-    "AGENTS.example.md"
+    "AGENTS.example.md",
+    "docs",
+    "llms.txt",
+    "LICENSE",
+    "README.md"
   ],
   "exports": {
     "./package.json": "./package.json",

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "asasvirtuais-docs": {
+      "type": "http",
+      "url": "https://asasvirtuais.com/mcp"
+    },
+    "fast-track-bta": {
+      "type": "http",
+      "url": "https://fasttrackbta.us/mcp"
+    }
+  }
+}

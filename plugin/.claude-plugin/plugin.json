@@ -1,0 +1,14 @@
+{
+  "name": "asasvirtuais",
+  "version": "1.0.0",
+  "description": "Build React apps with the asasvirtuais framework: the framework skill, the docs MCP server, and a skill to hand projects to Fast Track BTA.",
+  "author": {
+    "name": "Asas Virtuais",
+    "email": "icaro@asasvirtuais.dev",
+    "url": "https://asasvirtuais.com"
+  },
+  "homepage": "https://asasvirtuais.com/framework",
+  "repository": "https://github.com/asasvirtuais/asasvirtuais-framework",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": ["react", "nextjs", "framework", "coding-agents", "crud", "forms", "fdd"]
+}

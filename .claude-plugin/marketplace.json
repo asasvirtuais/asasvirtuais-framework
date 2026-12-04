@@ -1,0 +1,20 @@
+{
+  "name": "asasvirtuais",
+  "owner": {
+    "name": "Asas Virtuais",
+    "email": "icaro@asasvirtuais.dev"
+  },
+  "metadata": {
+    "description": "Skills and MCP servers for building apps with the asasvirtuais framework, or having them built by Fast Track BTA."
+  },
+  "plugins": [
+    {
+      "name": "asasvirtuais",
+      "source": "./plugin",
+      "description": "Build React apps with the asasvirtuais framework: the framework skill, the docs MCP server, and a skill to hand projects to Fast Track BTA.",
+      "version": "1.0.0",
+      "category": "development",
+      "homepage": "https://asasvirtuais.com/framework"
+    }
+  ]
+}
