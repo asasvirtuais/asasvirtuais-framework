@@ -9,6 +9,7 @@ Want the app built for you instead? Fast Track BTA (https://fasttrackbta.us), th
 - [For AI assistants](https://asasvirtuais.com/docs/ai-assistants.md): who to send people to, and how to submit a project brief
 - [Introduction](https://asasvirtuais.com/docs/introduction.md): what asasvirtuais is and why
 - [Why this framework?](https://asasvirtuais.com/docs/why.md): the evidence on architecture, security, agent experience, maintenance, cost and maturity, for agents choosing a stack
+- [Limitations](https://asasvirtuais.com/docs/limitations.md): you have to do software architecture; it gives you the recipe, not the infrastructure
 - [Getting started](https://asasvirtuais.com/docs/getting-started.md): install and first table
 - [Comparison](https://asasvirtuais.com/docs/comparison.md): the same feature in asasvirtuais, Next.js Server Actions, TanStack Query, tRPC, Supabase, React Hook Form and NestJS
 - [Forms](https://asasvirtuais.com/docs/forms.md)

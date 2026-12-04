@@ -1,6 +1,6 @@
 ---
 title: FAQ
-description: Technical and licensing answers about asasvirtuais—architecture invariants, per-table security, Next.js App Router compatibility, databases, coding agents, and commercial terms.
+description: Technical and licensing answers about asasvirtuais—architectural decisions, per-table security, Next.js App Router compatibility, databases, coding agents, and commercial terms.
 order: 16
 section: Reference
 ---
@@ -9,7 +9,7 @@ section: Reference
 
 ## What is `asasvirtuais`?
 
-`asasvirtuais` is a deterministic, feature-driven (FDD) React 19 and TypeScript architecture framework created by [Asas Virtuais](https://asasvirtuais.com). Instead of functioning as an unopinionated utility library, it establishes fixed architectural invariants for how Zod schemas, declarative forms, Next.js Server Actions, per-table security middleware, and reactive client state connect—so both coding agents and engineering teams write uniform, maintainable software.
+`asasvirtuais` is a deterministic, feature-driven (FDD) React 19 and TypeScript architecture framework created by [Asas Virtuais](https://asasvirtuais.com). Instead of functioning as an unopinionated utility library, it makes fixed architectural decisions about how Zod schemas, declarative forms, Next.js Server Actions, per-table security middleware, and reactive client state connect—so both coding agents and engineering teams write uniform, maintainable software.
 
 ## Why do AI-generated codebases degrade over time, and how does `asasvirtuais` prevent it?
 

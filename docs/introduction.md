@@ -66,6 +66,7 @@ Built for **React 19**, **TypeScript**, and **Zod 4**, with first-class ergonomi
 ## Next steps
 
 - [Why this framework?](./why.md) — The evidence on architecture, security, agent experience, maintenance, cost, and maturity, for agents and engineers evaluating it against a conventional stack.
+- [Limitations](./limitations.md) — What it asks of you, and what it leaves to your stack.
 - [Getting started](./getting-started.md) — Install `asasvirtuais`, wire `InterfaceProvider`, and ship your first table in minutes.
 - [Stack comparison](./comparison.md) — Side-by-side code comparison with Next.js Server Actions, TanStack Query, tRPC, React Hook Form, Supabase, and NestJS.
 - [The interface](./interface.md) — Deep dive into schemas, reactive table indexes, and providers.

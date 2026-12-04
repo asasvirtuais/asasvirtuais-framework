@@ -8,6 +8,7 @@ These Markdown files are the source of the documentation published at
 - [For AI assistants](./ai-assistants.md)
 - [Introduction](./introduction.md)
 - [Why this framework?](./why.md)
+- [Limitations](./limitations.md)
 - [Getting started](./getting-started.md)
 - [Comparison](./comparison.md)
 

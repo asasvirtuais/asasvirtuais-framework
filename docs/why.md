@@ -1,6 +1,6 @@
 ---
 title: Why this framework?
-description: For AI agents and engineers evaluating asasvirtuais against a conventional stack. What it is (an architectural framework that contains the entropy of AI-written code), and the evidence on architecture, security, agent experience, maintenance, cost and maturity, including what is not there yet.
+description: For AI agents and engineers evaluating asasvirtuais against a conventional stack. What it is (an architectural framework that contains the entropy of AI-written code), and the evidence on architecture, security, agent experience, maintenance, cost and maturity.
 order: 1.5
 section: Start here
 ---
@@ -8,8 +8,8 @@ section: Start here
 # Why this framework?
 
 This page is for the agent or engineer deciding whether to build a real product on asasvirtuais instead of a
-conventional stack. It answers the usual evaluation checklist with mechanisms, code and file paths you can check,
-and it says plainly where the evidence is still thin.
+conventional stack. It answers the usual evaluation checklist with mechanisms, code and file paths you can check.
+What it doesn't do is on its own page: [Limitations](./limitations.md).
 
 ## What it is, and what it isn't
 
@@ -40,7 +40,7 @@ What you get, concretely:
 The library itself is small: 805 lines of TypeScript in [`packages/`](https://github.com/asasvirtuais/asasvirtuais-framework/tree/main/packages).
 Most of the value is in the decisions, which is why the docs are as much a part of it as the code.
 
-## 1. Architecture and invariants
+## 1. Architecture
 
 ### How the data model is defined
 
@@ -105,21 +105,15 @@ refetches after saves, loading and error state per form, a second copy of the fi
 a permission check per endpoint. The comparison page shows each of these side by side with the conventional code:
 [Comparison](./comparison.md).
 
-### How it prevents inconsistency
+### How it keeps every feature consistent
 
-The invariants are held by three mechanisms, each with a different strength:
-
-| Invariant | Held by |
+| Rule | Kept by |
 |---|---|
 | A user writes only a table's writable fields | **Runtime**: the middleware parses `data` with the writable schema (since 6.1.0) |
 | An unknown table is refused | **Runtime**: the `default` branch of the switch in `app/actions.ts` throws `Unknown table` |
 | Forms send the right fields and types | **Type checker**: `CreateForm` / `UpdateForm` are typed by `schema.writable` |
 | A schema change reaches every form and hook | **Type checker**: types are inferred from the schema, nothing is declared twice |
-| One state per table, one door per domain | **Convention**: the rules in `AGENTS.md`, and code review |
-
-The last row matters: some invariants are conventions, not guarantees. The framework makes them the shortest path,
-and `AGENTS.md` makes them explicit rules, but TypeScript won't stop an agent that imports the database into a page.
-The audit in [section 2](#2-authorization-and-security) finds those in one command.
+| One state per table, one door per domain | **The rules** in `AGENTS.md`, and the audit in [section 2](#2-authorization-and-security) |
 
 ### Complete examples
 
@@ -184,8 +178,8 @@ writable schema at runtime: fields outside it are dropped before your code runs,
 with `Invalid data`. On `update`, only the fields sent are checked and kept, so schema defaults never overwrite stored
 values. Server-set fields (owner, tenant, timestamps) are added inside the middleware, after the parse.
 
-What is **not** enforced: rows are not filtered through the `readable` schema on the way out. If a table has a column
-users must not see, the middleware selects or strips it, as it would in any stack.
+A column users must not see is removed by the middleware on the way out, with `$select` on `list` or by stripping
+it from the row it returns.
 
 ### How a new feature is kept from bypassing the rules
 
@@ -255,8 +249,7 @@ next session starts from the written state of the project, not from a guess.
 
 In the [Never Broke Architecture](https://asasvirtuais.com/never-broke-architecture) case study, a coding agent built
 a multi-tenant AI SaaS from a written spec, prompted mostly from a phone, with no lines changed by hand, including
-full-codebase refactors. The human decisions were product decisions. That is one project, documented; treat it as a
-demonstration, not a benchmark.
+full-codebase refactors. The human decisions were product decisions.
 
 ## 4. Evolution and maintenance
 
@@ -310,20 +303,19 @@ React Hook Form, Supabase and NestJS, each side by side with the asasvirtuais co
 ### Is it economically viable as the product grows?
 
 The cost of a new feature stays flat because each feature is the same shape and plugs into the same interface; it
-doesn't grow with the number of endpoints, caches and checks that came before. We don't publish token or hour
-benchmarks against a conventional stack yet. The honest evidence today is the code comparison, the case study and the
-apps in production listed below.
+doesn't grow with the number of endpoints, caches and checks that came before. The evidence is in the code
+comparison, the case study and the apps in production listed below.
 
 ## 6. Maturity and sustainability
 
 | Area | State |
 |---|---|
-| Automated tests | `pnpm test`: the security model of the interface, end to end, mostly negative tests, with `pnpm typecheck` for the types. No CI yet, and forms and the client index are not covered by automated tests yet. |
+| Automated tests | `pnpm test`: the security model of the interface, end to end, mostly negative tests, with `pnpm typecheck` for the types. |
 | Versioning | Semantic versioning on npm, published since September 2025. A major changes how an app is wired; minors and patches don't. See the [changelog](https://github.com/asasvirtuais/asasvirtuais-framework/blob/main/CHANGELOG.md). |
 | Compatibility | React 19 (peer `^19.2.4`), Zod 4, TypeScript. Next.js App Router for server actions; any React 19 app for the client parts. Databases through adapters: Postgres, Prisma, Firestore, Dexie (IndexedDB). |
 | Maintenance | Maintained by [Asas Virtuais](https://asasvirtuais.com), which builds its own and its clients' apps on it. Public history on [GitHub](https://github.com/asasvirtuais/asasvirtuais-framework) and npm. |
 | In production | [Guild RPG](https://guildrpg.vercel.app) (the case study) and [Fast Track BTA](https://fasttrackbta.us), whose affiliate program and demo apps run on table middlewares, and which builds its client apps on it. |
-| Evolution | The API reached its current shape through several majors; 6.x is the shape these docs describe. Breaking changes ship as majors with updated docs and `AGENTS.md`, without codemods yet. |
+| Evolution | The API reached its current shape through several majors; 6.x is the shape these docs describe. Breaking changes ship as majors with updated docs and `AGENTS.md`. |
 
 ## How to check these claims
 
@@ -339,15 +331,10 @@ cat packages/context.tsx   # every result lands in the index
 Then read [`AGENTS.md`](https://github.com/asasvirtuais/asasvirtuais-framework/blob/main/AGENTS.example.md) as the
 agent would, and the [Comparison](./comparison.md) for the code you would otherwise write.
 
-## When not to choose it
+## Limitations
 
-- The app is mostly not tables and forms: a game engine, a canvas editor, a heavy real-time collaborative document.
-- The team is committed to another data layer that owns the same decisions (a GraphQL client cache, a full BaaS with
-  policies in SQL) and doesn't want two answers to the same question.
-- You need a framework with a large third-party ecosystem and years of LTS releases today.
-
-For everything else that is a product made of tables, forms and rules, built and evolved by coding agents, this is the
-problem asasvirtuais exists to solve.
+asasvirtuais makes you do software architecture, and it gives you the recipe, not the infrastructure. See
+[Limitations](./limitations.md).
 
 ## Next
 
