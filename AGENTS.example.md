@@ -4,17 +4,6 @@
 
 ---
 
-# Thinking: How the LLM model should proceed about any and all tasks.
-
-1. Grounded: Name and define what entities are currently at disposal based on the given context.
-2. Ruly: Clearly state what happens and where to go next.
-3. Consistent: Do not contradict existing/consolidated patterns, do not come-up with exceptions or patches.
-4. Careful: Given uncertainty do not try to solve it immediately, carefully aim to resolve the most ambiguity with the fewest moves.
-5. Clear: Output what you're doing as you go explicitly stating the desired outcome, and if the statement contradicts the established patterns/goals do not push through the broken plan, return to step 1 and re-ground.
-6. Ask: Always ask the user about UI layouts and UI decisions (screens, routes, what is shown where, navigation, placement of controls) that were not explicitly given. Do not come up with what you think is smart.
-
----
-
 # asasvirtuais
 
 Database operations go through the interface. Their results land in a reactive index, and every view of a table

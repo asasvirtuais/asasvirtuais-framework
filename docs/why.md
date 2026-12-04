@@ -224,8 +224,8 @@ file per table instead of following every endpoint. See [Table middleware and se
 ### Instructions written for agents
 
 - **[`AGENTS.md`](https://github.com/asasvirtuais/asasvirtuais-framework/blob/main/AGENTS.example.md)**: copied into
-  every app. A thinking protocol (ground, follow the rules, stay consistent, ask about UI decisions not given), the
-  whole API by example, and 16 numbered rules such as "use the framework forms for database operations", "an interface
+  every app. The structure, the five build stages, the whole API by example, and 16 numbered
+  [rules](./rules.md) such as "use the framework forms for database operations", "an interface
   operation is one table", "don't write a status the relations already hold" and "build only what was asked".
 - **Agent Skills and a Claude Code plugin**: the repository is a plugin marketplace with the `asasvirtuais` skill. See
   [Coding agents](./coding-agents.md).
@@ -240,8 +240,9 @@ file per table instead of following every endpoint. See [Table middleware and se
 That is the point of the design. A feature asks for a known set of files, each with a known content: the schema, the
 fields, the forms, the components, the providers and hooks, and (in stage 4) the middleware. The naming is fixed too
 (`Create{Model}`, `use{Model}s()`, `{Model}Provider`). An agent doesn't decide where state lives or how the form
-reaches the server; the only open questions are about the product, and rule 6 of the thinking protocol tells the agent
-to ask about the UI instead of guessing.
+reaches the server; the only open questions are about the product. Rule 1, "build only what was asked", keeps the
+agent from turning examples into features, and the other [rules](./rules.md) are a checklist it can verify its own work
+against.
 
 ### Recovering context between sessions
 

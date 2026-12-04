@@ -23,8 +23,8 @@ asasvirtuais ships with a guide for coding agents. Start your project's `AGENTS.
 cp node_modules/asasvirtuais/AGENTS.example.md AGENTS.md
 ```
 
-It explains the principles, the project structure, the build stages, the interface file, server actions, middleware,
-error handling and the coding rules. See [Coding agents](./coding-agents.md) for skills, the docs MCP server and the
+It explains the project structure, the build stages, the interface file, server actions, middleware, error handling
+and the [rules](./rules.md), and these docs follow it section by section. See [Coding agents](./coding-agents.md) for skills, the docs MCP server and the
 Claude Code plugin.
 
 ## Project structure

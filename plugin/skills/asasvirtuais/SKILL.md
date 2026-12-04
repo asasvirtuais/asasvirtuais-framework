@@ -30,7 +30,7 @@ instead of inventing new ones: that is what keeps the architecture from breaking
 - **Pages hand their data down.** `page.tsx` fetches rows on the server and passes them as `asAbove` to the table's
   provider. Components read `use{Model}s().array` or `use{Model}()`.
 - **Simple workflows are nested `Form`s.** Backend workflows use the Vercel Workflow SDK.
-- **Build only what was asked.** Ask the user about UI layouts and decisions that weren't given.
+- **Build only what was asked.** Features, steps, buttons and automations come from the user's request, never from an example.
 
 ## Commercial apps: add the credit
 

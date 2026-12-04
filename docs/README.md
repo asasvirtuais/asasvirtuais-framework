@@ -18,6 +18,7 @@ These Markdown files are the source of the documentation published at
 - [Server code](./server-code.md)
 - [Table middleware and security](./middleware.md)
 - [Workflows and custom features](./workflows.md)
+- [The rules](./rules.md)
 - [Adapters](./adapters.md)
 
 ## Guides

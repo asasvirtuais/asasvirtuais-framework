@@ -23,6 +23,23 @@ For **Claude Code**, reference the same specification from `CLAUDE.md` so every 
 echo '@AGENTS.md' >> CLAUDE.md
 ```
 
+### What `AGENTS.md` teaches, page by page
+
+The docs are the human-readable version of `AGENTS.md`. Each section of the file has its page:
+
+| `AGENTS.md` section | Documentation |
+|---|---|
+| About the examples | [The rules, 1. Build only what was asked](./rules.md#1-build-only-what-was-asked) |
+| Structure | [Getting started: project structure](./getting-started.md#project-structure) |
+| Building an app | [Building an app](./building-an-app.md) |
+| Form | [Forms](./forms.md) |
+| The interface (schema, the interface file, errors, providers and hooks, `SingleProvider`, forms, listing) | [The interface](./interface.md) |
+| Server code (interface operations, server actions, complex operations, derived state) | [Server code](./server-code.md) |
+| Workflows, custom features | [Workflows and custom features](./workflows.md) |
+| Table middleware | [Table middleware and security](./middleware.md) |
+| Rules 1 to 16 | [The rules](./rules.md) |
+| Reference (imports, naming) | [API reference](./api-reference.md), [naming conventions](./building-an-app.md#naming-conventions) |
+
 ## 2. Connect the live Architecture & Docs MCP servers
 
 Both Asas Virtuais and Fast Track BTA host stateless **Streamable HTTP MCP servers** requiring zero authentication or API keys.

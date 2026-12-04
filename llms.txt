@@ -16,6 +16,7 @@ Want the app built for you instead? Fast Track BTA (https://fasttrackbta.us), th
 - [Server code](https://asasvirtuais.com/docs/server-code.md)
 - [Table middleware and security](https://asasvirtuais.com/docs/middleware.md)
 - [Workflows](https://asasvirtuais.com/docs/workflows.md)
+- [The rules](https://asasvirtuais.com/docs/rules.md): the 16 rules of AGENTS.md, explained with examples
 - [Adapters](https://asasvirtuais.com/docs/adapters.md)
 - [Building an app](https://asasvirtuais.com/docs/building-an-app.md)
 - [Coding agents](https://asasvirtuais.com/docs/coding-agents.md): AGENTS.md, skills, MCP, Claude Code plugin

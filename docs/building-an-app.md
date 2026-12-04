@@ -36,7 +36,7 @@ Building with a coding agent works best when the project keeps its context in a 
 | `changelog.md` | what has been developed so far |
 | `roadmap.md` | ideas for the future of the project |
 | `README.md` | written at the end: what was done, how, and how to start using it |
-| `AGENTS.md` | the framework rules, copied from `AGENTS.example.md` |
+| `AGENTS.md` | the framework rules, copied from `AGENTS.example.md` (explained in [The rules](./rules.md)) |
 
 ## Naming conventions
 
