@@ -64,7 +64,7 @@ function todosMiddleware(db: TableInterface<any, any>, user: () => string | null
   })
 }
 
-// app/actions.ts: deny by default.
+// app/actions.ts: the app's own switch refuses tables it doesn't list.
 function app() {
   const session = { user: 'alice' as string | null }
   const db = memoryDb()
@@ -85,7 +85,7 @@ function app() {
   return { session, db, actions }
 }
 
-// ─── Deny by default ──────────────────────────────────────────────────────────
+// ─── Tables missing from the app's switch ─────────────────────────────────────
 
 test('a table missing from the switch is refused, for every method', async () => {
   const { actions } = app()
