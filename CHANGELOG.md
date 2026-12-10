@@ -11,8 +11,8 @@ new way; minors and patches don't ask an app to change.
   kept, so defaults never overwrite stored values. Server-set fields (owner, timestamps) are added inside the
   middleware, as before. The database interface (`asasvirtuaisInterface(databaseSchema, …)`) is unchanged.
 - `parseWritable` is exported for server actions that write outside the interface.
-- Automated tests: `pnpm test` runs the security model end to end (deny by default, authorization in the middleware,
-  the writable schema), mostly as negative tests. `pnpm typecheck` checks the types.
+- Automated tests: `pnpm test` runs the security model end to end (authorization in the middleware, the
+  writable schema), mostly as negative tests. `pnpm typecheck` checks the types.
 
 ## 6.0.1
 
