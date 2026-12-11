@@ -3,6 +3,14 @@
 asasvirtuais follows semantic versioning. A major version changes how an app is wired and comes with the docs for the
 new way; minors and patches don't ask an app to change.
 
+## 6.2.0
+
+- **Claude artifacts.** `asasvirtuais/artifact` runs the interface inside a Claude artifact. `artifactInterface(schema,
+  claude.use('db'))` is the raw interface of `app/db.ts` over the artifact's own database: rows are shared by everyone
+  who may change the artifact's data and kept between visits, and `db.live(table, { set, unset })` brings other
+  viewers' changes into a table's index. A view without the database falls back to `browserInterface`, which keeps
+  rows in the viewer's browser. `query` runs the interface's query operators on rows in memory.
+
 ## 6.1.0
 
 - **The writable schema is enforced at runtime.** A table middleware made with `asasvirtuaisInterface(schema, …)` now

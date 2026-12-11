@@ -2,7 +2,7 @@
   "name": "asasvirtuais",
   "description": "The FDD framework that agents can't break. A feature-driven React framework of architectural decisions for coding agents and junior developers: a unified architecture (the Asas Virtuais Interface), seamless state management, less boilerplate and secured middlewares.",
   "type": "module",
-  "version": "6.1.0",
+  "version": "6.2.0",
   "keywords": [
     "react",
     "nextjs",
@@ -93,6 +93,10 @@
     "./registry": {
       "types": "./packages/registry.tsx",
       "default": "./packages/registry.tsx"
+    },
+    "./artifact": {
+      "types": "./packages/artifact.ts",
+      "default": "./packages/artifact.ts"
     },
     "./single": {
       "types": "./packages/single.tsx",

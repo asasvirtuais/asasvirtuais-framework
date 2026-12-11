@@ -558,6 +558,7 @@ straight to `app/db.ts`.
 | `asasvirtuais/registry` | `TableProvider`, `SingleProvider`, `useSingle(schema, table)` |
 | `asasvirtuais/single` | `SingleProvider`, `useSingle(schema)` |
 | `asasvirtuais/interface` | `asasvirtuaisInterface`, `TableInterface`, `Query`, `TableSchema`, `DatabaseSchema` |
+| `asasvirtuais/artifact` | `artifactInterface`, `browserInterface`, `query`: adapters for Claude artifacts |
 
 | Concept | Pattern | Example |
 |---|---|---|

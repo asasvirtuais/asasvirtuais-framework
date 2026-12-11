@@ -29,6 +29,40 @@ ready. The UI stays the same.
 | [`asasvirtuais-prisma`](https://www.npmjs.com/package/asasvirtuais-prisma) | any database Prisma supports |
 | [`asasvirtuais-firebase`](https://www.npmjs.com/package/asasvirtuais-firebase) | Firestore |
 
+## Claude artifacts
+
+`asasvirtuais/artifact` runs the same app inside a Claude artifact, on the artifact's own database (its `db`
+capability). Rows are shared by everyone who may change the artifact's data, and stay between visits and republishes.
+
+```ts
+// app/db.ts
+import { artifactInterface, browserInterface } from 'asasvirtuais/artifact'
+import { schema } from './schema'
+
+export const db = artifactInterface(schema, window.claude?.use('db') ?? null, {
+  fallback: browserInterface(schema),
+})
+```
+
+The table middleware and `app/interface.ts` (the artifact's `app/actions.ts`, without `'use server'`) call it as they
+would any adapter, and `InterfaceProvider` takes the interface's five methods directly. When the view has no database
+(signed out, a preview, or a viewer who may only read), every method goes to `fallback`, which keeps the rows in that
+viewer's browser.
+
+Other viewers' changes arrive through `live`, into the index the forms write to:
+
+```tsx
+// app/live.tsx
+export function LiveCards() {
+  const { set, unset } = useCards()
+  useEffect(() => db.live('cards', { set, unset }), [])
+  return null
+}
+```
+
+The artifact is bundled into its page. When it outgrows the page, `app/db.ts` becomes another adapter and
+`app/interface.ts` becomes `app/actions.ts`; the tables, middleware, forms and screens stay as they are.
+
 ## Write your own
 
 An adapter is the raw interface in `app/db.ts`. Typed over the whole database schema with `asasvirtuaisInterface`:
